@@ -2,44 +2,45 @@ date,metric,value,source,note
 2025-11-25,oracle_cds_5y_bp,125,"Bloomberg / ICE Data Services, Nov 26 2025",5-year CDS
 2026-03-27,oracle_cds_5y_bp,198.18,"Bloomberg / ICE Data Services, Mar 27 2026",Record close at the time
 2026-07-20,oracle_cds_5y_bp,203,"ICE Data Services via Thairath, Jul 21 2026",
-2026-10-31,oracle_cds_5y_bp,296,"Finimize AI Bubble Dashboard, Oct 2026 reading","Day approximate; Finimize shows month only"
+2026-10-31,oracle_cds_5y_bp,296,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate; Finimize shows month only
 2026-10-31,coreweave_bond_yield_pct,14.8,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2025-12-09,h100_rental_usd_hr,2.00,"Silicon Data SDH100RT, Jan 2026 blog",Neo-cloud H100 rental index
 2026-10-24,h100_rental_usd_hr,2.88,"Silicon Data SDH100RT index page, via FourWeekMBA",Neo-cloud H100 rental index
-2026-10-31,b200_rental_usd_hr,6.64,"Finimize AI Bubble Dashboard, Oct 2026 reading","Day approximate; provider not stated by Finimize"
-2026-10-31,memory_price_mom_pct,16,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,tsmc_rev_yoy_pct,60,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,b200_rental_usd_hr,6.64,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate; provider not stated by Finimize
 2026-10-31,asml_euv_12m,63,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,chips_vs_power_gap,-47.8,"Finimize AI Bubble Dashboard, Oct 2026 reading",Finimize's own measure; units not stated
 2026-10-31,electricity_2028_usd_mwh,60.1,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,forecast_capex_12m_bn,1090,"Finimize AI Bubble Dashboard, Oct 2026 reading",Consensus-based; replace with guidance sum
-2026-10-31,cloud_rev_growth_qoq_pct,15,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,anthropic_rev_growth_qoq_pct,47,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,anthropic_rev_per_compute,1.72,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,open_weight_share_pct,72,"Finimize AI Bubble Dashboard (OpenRouter), Oct 2026 reading",Day approximate
 2026-10-31,ai_spend_per_employee_usd,10199,"Finimize AI Bubble Dashboard, Oct 2026 reading",Top 1% of firms
 2026-10-31,ai_share_business_spend_pct,5.4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,llm_token_expenditure_idx,0.89,"Finimize AI Bubble Dashboard (Silicon Data), Oct 2026 reading",Day approximate
-2026-10-31,cape,40.7,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,margin_debt_yoy_pct,33,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,aaii_bull_minus_bear,-4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,sox_fwd_pe,16.5,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2025-12-31,depr_life_yrs_MSFT,6,"Company 10-K accounting policy","Certain server classes; confirm in latest 10-K"
-2025-12-31,depr_life_yrs_GOOGL,6,"Company 10-K accounting policy","Servers 4-6 yrs; upper end shown"
-2025-12-31,depr_life_yrs_META,5.5,"Company 10-K accounting policy",Most servers and network assets
-2025-12-31,depr_life_yrs_AMZN,5,"Company 10-K accounting policy",Subset of servers shortened to 5
+2025-12-31,depr_life_yrs_MSFT,6,Company 10-K accounting policy,Certain server classes; confirm in latest 10-K
+2025-12-31,depr_life_yrs_GOOGL,6,Company 10-K accounting policy,Servers 4-6 yrs; upper end shown
+2025-12-31,depr_life_yrs_META,5.5,Company 10-K accounting policy,Most servers and network assets
+2025-12-31,depr_life_yrs_AMZN,5,Company 10-K accounting policy,Subset of servers shortened to 5
 2026-07-17,pjm_capacity_cost_bn,16.4,"PJM auction for delivery year starting Jun 2028, IIR News",Total capacity payments
 2026-07-17,pjm_capacity_cost_datacenter_bn,6.3,"PJM independent market monitor, IIR News",Portion attributed to data centers
 2026-10-15,oracle_cds_5y_bp,288,"Reuters, via FourWeekMBA (Nov 25 2026)",Then a record
 2026-11-25,oracle_cds_5y_bp,356,"CNBC / Wall St Engine, via FourWeekMBA, WorldAttention, Wisevoter (Nov 25-28 2026)","Record; one source dates it Nov 24, one quotes 360"
-2026-11-25,coreweave_bond_yield_pct,17.41,"BondTerminal, CRWV 9.25% 2030 notes, price date Nov 25 2026","Yield to worst; earlier 14.8% reading was from an unspecified bond"
+2026-11-25,coreweave_bond_yield_pct,17.41,"BondTerminal, CRWV 9.25% 2030 notes, price date Nov 25 2026",Yield to worst; earlier 14.8% reading was from an unspecified bond
 2026-11-14,h100_rental_usd_hr,3.13,"Silicon Data SDH100RT index page, read Nov 28 2026",November high
 2026-11-28,h100_rental_usd_hr,3.07,"Silicon Data SDH100RT index page, read Nov 28 2026",
 2026-10-24,b200_rental_usd_hr,6.45,"Silicon Data SDB200RT, index list read Oct 24 2026, via FourWeekMBA",
-2026-11-19,b200_rental_usd_hr,6.94,"Silicon Data SDB200RT, via AI Business Weekly (Nov 20 2026)","Silicon Data pages show conflicting current values; only dated readings entered"
+2026-11-19,b200_rental_usd_hr,6.94,"Silicon Data SDB200RT, via AI Business Weekly (Nov 20 2026)",Silicon Data pages show conflicting current values; only dated readings entered
 2026-11-18,aaii_bull_minus_bear,-8.9,"AAII Sentiment Survey, Nov 19 2026",Week ending Nov 18
 2026-11-25,aaii_bull_minus_bear,-8.3,"AAII Sentiment Survey, week ending Nov 25 2026 (37.1% bull, 45.4% bear)",
-2025-11-27,bizd_price_to_nav,0.93,"9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -6.86% one year earlier","Date approximate (one year before Nov 27 2026)"
-2026-11-27,bizd_price_to_nav,0.77,"9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -23.24%","BDC Investor screen shows 0.75x average, Nov 2026"
-2025-06-30,dc_vacancy_pct,1.6,"CBRE North America Data Center Trends H1 2026 (published Aug 27 2026)",Primary markets; H1 2025 comparison
-2026-06-30,dc_vacancy_pct,1.4,"CBRE North America Data Center Trends H1 2026 (published Aug 27 2026)","Record low; eight primary markets. Next report (H2 2026) due early 2027"
+2025-11-27,bizd_price_to_nav,0.93,9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -6.86% one year earlier,Date approximate (one year before Nov 27 2026)
+2026-11-27,bizd_price_to_nav,0.77,9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -23.24%,"BDC Investor screen shows 0.75x average, Nov 2026"
+2025-06-30,dc_vacancy_pct,1.6,CBRE North America Data Center Trends H1 2026 (published Aug 27 2026),Primary markets; H1 2025 comparison
+2026-06-30,dc_vacancy_pct,1.4,CBRE North America Data Center Trends H1 2026 (published Aug 27 2026),Record low; eight primary markets. Next report (H2 2026) due early 2027
+2026-10-31,tsmc_rev_yoy_pct,59.7,"TSMC October 2026 Revenue Report (pr.tsmc.com, Nov 10 2026)","NT$586.89B, monthly record"
+2026-10-30,memory_price_mom_pct,5.77,"DRAMeXchange/TrendForce, Oct 30 2026","DDR4 8Gb PC DRAM fixed contract price, $26.00 to $27.50; record high"
+2026-10-06,cape,40.7,"Shiller data, October 2026 release (Oct 6), via thetrading.tools",November value not yet found
+2026-09-30,margin_debt_yoy_pct,31.4,FINRA via Advisor Perspectives,$1.48T
+2026-10-31,margin_debt_yoy_pct,22.5,FINRA: $1.45T Oct 2026 (Advisor Perspectives) vs $1.184T Oct 2025 (YCharts),Computed; Advisor Perspectives omits Oct YoY citing 2025 shutdown data gap
+2026-10-30,sox_fwd_pe,14.7,"LSEG via Webull: S&P 500 Semiconductors forward P/E, Oct 30 2026","S&P 500 Semis index, not SOX; ~33x a year earlier"
+2026-10-31,anthropic_rev_growth_qoq_pct,24.6,"Run rate ~$65B late Jul (Bloomberg, Aug 18) to ~$81B Oct 31 (S-1 Amendment 2)",Computed from run rate; S-1 figure supersedes press reports of $100B
+2026-09-30,cloud_rev_growth_yoy_pct,63.4,"Q3 2026 releases: AWS +39.3%, Azure +48%, Google Cloud +103%",Simple average; revenue-weighted ~60%

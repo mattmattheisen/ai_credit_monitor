@@ -325,7 +325,7 @@ def load_manual(path: str = config.MANUAL_CSV) -> pd.DataFrame:
             df[c] = None
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
-    return df[MANUAL_COLUMNS].sort_values("date")
+    return df[MANUAL_COLUMNS].sort_values("date", kind="stable")
 
 
 def manual_series(manual: pd.DataFrame, metric: str) -> pd.Series:
