@@ -69,6 +69,8 @@ def load_all(demo: bool):
     if demo:
         fred = demo_data.demo_fred()
         prices = demo_data.demo_prices()
+        if os.environ.get("AI_MONITOR_DEMO") == "degraded":
+            prices[["ORCL", "OWL", "QQQ"]] = float("nan")
         funds = {t: ds.company_fundamentals(f) for t, f in demo_data.demo_companyfacts().items()}
         holdings = ds.parse_spy_holdings(demo_data.demo_spy_holdings_raw())
         return fred, prices, funds, holdings, []
@@ -117,13 +119,21 @@ def line_chart(series: dict, title: str, yaxis: str, hlines=None, height=280, ke
     st.plotly_chart(fig, width="stretch", key=key, config={"displayModeBar": False})
 
 
+def safe(draw):
+    """Run one chart; if its data is missing or malformed, show a short error instead of stopping the page."""
+    try:
+        draw()
+    except Exception as e:  # noqa: BLE001
+        html(ui.msg(f"Chart unavailable ({type(e).__name__}). Data for it may not have loaded.", "ERR"))
+
+
 def chart_pair(left, right):
     """Draw two charts side by side; each arg is a zero-arg callable."""
     c1, c2 = st.columns(2)
     with c1:
-        left()
+        safe(left)
     with c2:
-        right()
+        safe(right)
 
 
 def rebased(prices, cols):
@@ -149,7 +159,7 @@ def bn(x):
 # ---------------------------------------------------------------------------
 
 st.sidebar.markdown("### AI Credit Monitor")
-demo = st.sidebar.toggle("Demo mode (synthetic data)", value=os.environ.get("AI_MONITOR_DEMO") == "1")
+demo = st.sidebar.toggle("Demo mode (synthetic data)", value=os.environ.get("AI_MONITOR_DEMO") in ("1", "degraded"))
 if st.sidebar.button("Refresh data"):
     st.cache_data.clear()
 st.sidebar.caption("AUTO: FRED · Yahoo Finance · SEC EDGAR · State Street SPY holdings. "
@@ -317,6 +327,9 @@ with tabs["Credit markets"]:
     def orcl_ratio():
         if prices is not None and {"ORCL", "MSFT"} <= set(prices.columns):
             ratio = (prices["ORCL"] / prices["MSFT"]).dropna()
+            if ratio.empty:
+                line_chart({}, "Oracle relative to Microsoft (=100)", "idx", key="c6")
+                return
             line_chart({"ORCL/MSFT": ratio / ratio.iloc[0] * 100}, "Oracle relative to Microsoft (=100)", "idx",
                        key="c6")
     chart_pair(

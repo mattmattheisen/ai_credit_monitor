@@ -137,7 +137,7 @@ def test_link_status_and_disagreement():
     assert sig.disagreement_note({"credit": "green", "supply": "green", "demand": "green"}) is None
 
 
-@pytest.mark.parametrize("demo", ["1", "0"])
+@pytest.mark.parametrize("demo", ["1", "0", "degraded"])
 def test_app_runs_without_exceptions(demo, monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setenv("AI_MONITOR_DEMO", demo)

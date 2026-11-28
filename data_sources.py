@@ -63,6 +63,18 @@ def fetch_prices(tickers: list[str], period: str = config.PRICE_HISTORY) -> tupl
             closes = raw[["Close"]].rename(columns={"Close": tickers[0]})
         closes = closes.dropna(how="all")
         missing = [t for t in tickers if t not in closes.columns or closes[t].dropna().empty]
+        # Yahoo sometimes drops tickers in a batch request from cloud hosts; retry those one at a time.
+        for t in list(missing):
+            try:
+                one = yf.download(t, period=period, interval="1d", auto_adjust=True, progress=False)
+                if one is not None and not one.empty:
+                    col = one["Close"]
+                    col = col.iloc[:, 0] if isinstance(col, pd.DataFrame) else col
+                    if not col.dropna().empty:
+                        closes[t] = col
+                        missing.remove(t)
+            except Exception:  # noqa: BLE001
+                pass
         err = f"No prices for: {', '.join(missing)}" if missing else None
         return closes, err
     except Exception as e:  # noqa: BLE001
