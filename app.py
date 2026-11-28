@@ -373,7 +373,7 @@ with tabs["Demand"]:
     chart_pair(
         rev_vs_capex,
         lambda: line_chart({"Anthropic QoQ": ds.manual_series(manual, "anthropic_rev_growth_qoq_pct"),
-                            "Cloud QoQ avg": ds.manual_series(manual, "cloud_rev_growth_qoq_pct")},
+                            "Cloud YoY avg": ds.manual_series(manual, "cloud_rev_growth_yoy_pct")},
                            "Revenue growth (manual)", "%", key="d2"))
     cap("Stand-in for Exponential View's 'industry strain' test. Total revenue includes non-AI businesses and flatters "
         "the picture; cloud segment growth (manual) is the closer measure.")

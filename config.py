@@ -80,9 +80,10 @@ INDICATORS = [
     # Funding
     dict(key="capex_to_ocf", link="funding", kind="auto", label="Capex ÷ operating cash flow (TTM, 5 hyperscalers)",
          unit="x", direction="high_bad", amber=0.80, red=1.00),
-    dict(key="forecast_capex_12m_bn", link="funding", kind="manual", label="Hyperscaler capex guidance, next 12 months",
-         unit="$B", direction="high_bad", amber=None, red=None, transform="level", cadence=95,
-         source="Sum of the five companies' capex guidance from earnings calls (paid consensus is the alternative)"),
+    dict(key="forecast_capex_12m_bn", link="funding", kind="manual",
+         label="Capex guidance, current fiscal year (5 hyperscalers)", unit="$B",
+         direction="high_bad", amber=None, red=None, transform="level", cadence=95,
+         source="Sum of each company's latest full-year capex guidance from earnings calls; switch to next year once guided"),
 
     # Credit
     dict(key="oracle_cds_5y_bp", link="credit", kind="manual", label="Oracle 5-yr CDS", unit="bp",
@@ -127,17 +128,9 @@ INDICATORS = [
     dict(key="tsmc_rev_yoy_pct", link="supply", kind="manual", label="TSMC monthly revenue, year-over-year", unit="%",
          direction="low_bad", amber=10, red=0, transform="level", cadence=35,
          source="TSMC investor relations, monthly revenue release (around the 10th)"),
-    dict(key="asml_euv_12m", link="supply", kind="manual", label="ASML EUV systems sold, past 12 months", unit="units",
-         direction="low_bad", amber=None, red=None, transform="level", cadence=95,
-         source="ASML quarterly results, systems sold by technology"),
-    dict(key="electricity_2028_usd_mwh", link="supply", kind="manual", label="Power futures, 2028 delivery",
-         unit="$/MWh", direction="high_bad", amber=None, red=None, transform="level", cadence=35,
-         source="PJM West or MISO forward prices in market coverage (CME/ICE data is paid)"),
-    dict(key="chips_vs_power_gap", link="supply", kind="manual", label="Chips sold vs. planned power additions",
-         unit="", direction="high_bad", amber=None, red=None, transform="level", cadence=95,
-         source="Your own estimate: GPU shipments' power draw vs. EIA planned capacity additions"),
-
-    # Demand
+    dict(key="asml_systems_q", link="supply", kind="manual", label="ASML new lithography systems sold, quarterly",
+         unit="units", direction="low_bad", amber=None, red=None, transform="level", cadence=95,
+         source="ASML quarterly results release (new systems sold, units)"),
     dict(key="rev_minus_capex_growth", link="demand", kind="auto",
          label="Revenue growth minus capex growth (TTM YoY, 5 hyperscalers)", unit="pp",
          direction="low_bad", amber=-10, red=-25),
@@ -150,9 +143,6 @@ INDICATORS = [
     dict(key="anthropic_rev_growth_qoq_pct", link="demand", kind="manual", label="Anthropic revenue growth, QoQ",
          unit="%", direction="low_bad", amber=25, red=10, transform="level", cadence=95,
          source="Reported run-rate revenue in news coverage (private company)"),
-    dict(key="anthropic_rev_per_compute", link="demand", kind="manual", label="Anthropic revenue ÷ compute spend",
-         unit="x", direction="low_bad", amber=None, red=None, transform="level", cadence=95,
-         source="Reported revenue and compute costs in news coverage"),
     dict(key="open_weight_share_pct", link="demand", kind="manual", label="Open-weight model share (OpenRouter)",
          unit="%", direction="high_bad", amber=60, red=75, transform="level", cadence=35,
          source="OpenRouter public rankings. High = pricing pressure on paid models"),
@@ -162,11 +152,6 @@ INDICATORS = [
     dict(key="ai_share_business_spend_pct", link="demand", kind="manual", label="AI share of business spend (ex payroll)",
          unit="%", direction="low_bad", amber=None, red=None, transform="level", cadence=35,
          source="Ramp AI Index (published free)"),
-    dict(key="llm_token_expenditure_idx", link="demand", kind="manual", label="LLM token expenditure index",
-         unit="", direction="low_bad", amber=None, red=None, transform="level", cadence=35,
-         source="Silicon Data SDLLMTK (paid); enter only if you have access"),
-
-    # Market froth
     dict(key="top10_weight", link="market", kind="auto", label="Top-10 weight in the S&P 500", unit="%",
          direction="high_bad", amber=33, red=38),
     dict(key="spy_vs_rsp_gap", link="market", kind="auto", label="Cap-weight minus equal-weight, 1-yr return",

@@ -7,15 +7,7 @@ date,metric,value,source,note
 2025-12-09,h100_rental_usd_hr,2.00,"Silicon Data SDH100RT, Jan 2026 blog",Neo-cloud H100 rental index
 2026-10-24,h100_rental_usd_hr,2.88,"Silicon Data SDH100RT index page, via FourWeekMBA",Neo-cloud H100 rental index
 2026-10-31,b200_rental_usd_hr,6.64,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate; provider not stated by Finimize
-2026-10-31,asml_euv_12m,63,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,chips_vs_power_gap,-47.8,"Finimize AI Bubble Dashboard, Oct 2026 reading",Finimize's own measure; units not stated
-2026-10-31,electricity_2028_usd_mwh,60.1,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,forecast_capex_12m_bn,1090,"Finimize AI Bubble Dashboard, Oct 2026 reading",Consensus-based; replace with guidance sum
-2026-10-31,anthropic_rev_per_compute,1.72,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2026-10-31,open_weight_share_pct,72,"Finimize AI Bubble Dashboard (OpenRouter), Oct 2026 reading",Day approximate
-2026-10-31,ai_spend_per_employee_usd,10199,"Finimize AI Bubble Dashboard, Oct 2026 reading",Top 1% of firms
-2026-10-31,ai_share_business_spend_pct,5.4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2026-10-31,llm_token_expenditure_idx,0.89,"Finimize AI Bubble Dashboard (Silicon Data), Oct 2026 reading",Day approximate
 2026-10-31,aaii_bull_minus_bear,-4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
 2025-12-31,depr_life_yrs_MSFT,6,Company 10-K accounting policy,Certain server classes; confirm in latest 10-K
 2025-12-31,depr_life_yrs_GOOGL,6,Company 10-K accounting policy,Servers 4-6 yrs; upper end shown
@@ -44,3 +36,10 @@ date,metric,value,source,note
 2026-10-30,sox_fwd_pe,14.7,"LSEG via Webull: S&P 500 Semiconductors forward P/E, Oct 30 2026","S&P 500 Semis index, not SOX; ~33x a year earlier"
 2026-10-31,anthropic_rev_growth_qoq_pct,24.6,"Run rate ~$65B late Jul (Bloomberg, Aug 18) to ~$81B Oct 31 (S-1 Amendment 2)",Computed from run rate; S-1 figure supersedes press reports of $100B
 2026-09-30,cloud_rev_growth_yoy_pct,63.4,"Q3 2026 releases: AWS +39.3%, Azure +48%, Google Cloud +103%",Simple average; revenue-weighted ~60%
+2026-10-29,forecast_capex_12m_bn,800,Company guidance after Q3 calls: four-company CY2026 $720-740B (mid $730B) + Oracle FY2027 net ~$70B,Mixed definitions (cash vs incl. finance leases); 2027 guidance due on Q4 calls
+2026-06-30,asml_systems_q,86,"ASML Q3 2026 results release (Oct 14 2026), Q2 column","New lithography systems, all types"
+2026-09-30,asml_systems_q,113,ASML Q3 2026 results release (Oct 14 2026),"New lithography systems, all types; plus 8 used"
+2026-09-30,ai_spend_per_employee_usd,9346.50,"Ramp AI Index (ramp.com/data/ai-index), prior-month column","Top 1% of firms paying for AI, median"
+2026-10-31,ai_spend_per_employee_usd,10199.20,"Ramp AI Index, November update (Nov 11 2026)","Top 1% of firms paying for AI, median"
+2026-09-30,ai_share_business_spend_pct,5.68,"Ramp AI Index (ramp.com/data/ai-index), prior-month column",Excluding payroll
+2026-10-31,ai_share_business_spend_pct,5.43,"Ramp AI Index, November update (Nov 11 2026)",Excluding payroll
