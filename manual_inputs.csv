@@ -39,3 +39,7 @@ date,metric,value,source,note
 2026-11-19,b200_rental_usd_hr,6.94,"Silicon Data SDB200RT, via AI Business Weekly (Nov 20 2026)","Silicon Data pages show conflicting current values; only dated readings entered"
 2026-11-18,aaii_bull_minus_bear,-8.9,"AAII Sentiment Survey, Nov 19 2026",Week ending Nov 18
 2026-11-25,aaii_bull_minus_bear,-8.3,"AAII Sentiment Survey, week ending Nov 25 2026 (37.1% bull, 45.4% bear)",
+2025-11-27,bizd_price_to_nav,0.93,"9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -6.86% one year earlier","Date approximate (one year before Nov 27 2026)"
+2026-11-27,bizd_price_to_nav,0.77,"9fin data via Angel Investors Network (Nov 27 2026): average public BDC discount -23.24%","BDC Investor screen shows 0.75x average, Nov 2026"
+2025-06-30,dc_vacancy_pct,1.6,"CBRE North America Data Center Trends H1 2026 (published Aug 27 2026)",Primary markets; H1 2025 comparison
+2026-06-30,dc_vacancy_pct,1.4,"CBRE North America Data Center Trends H1 2026 (published Aug 27 2026)","Record low; eight primary markets. Next report (H2 2026) due early 2027"

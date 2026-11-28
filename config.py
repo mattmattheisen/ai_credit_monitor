@@ -107,9 +107,9 @@ INDICATORS = [
          direction="high_bad", amber=8, red=15),
     dict(key="owl_dd", link="private", kind="auto", label="Blue Owl (OWL), off 1-yr high", unit="%",
          direction="high_bad", amber=20, red=40),
-    dict(key="bizd_price_to_nav", link="private", kind="manual", label="BDC price ÷ NAV", unit="x",
+    dict(key="bizd_price_to_nav", link="private", kind="manual", label="Public BDC average price ÷ NAV", unit="x",
          direction="low_bad", amber=0.95, red=0.85, transform="level", cadence=95,
-         source="BIZD price ÷ holdings-weighted NAV, or a large BDC such as ARCC (NAV from its 10-Q)"),
+         source="Sector average: BDC Investor price/NAV screen, 9fin or Raymond James BDC weekly. Avoid single names like ARCC, which trade near par"),
 
     # Utilization & supply
     dict(key="h100_rental_usd_hr", link="supply", kind="manual", label="H100 rental price, off 6-month high", unit="%",
