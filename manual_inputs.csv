@@ -30,3 +30,12 @@ date,metric,value,source,note
 2025-12-31,depr_life_yrs_AMZN,5,"Company 10-K accounting policy",Subset of servers shortened to 5
 2026-07-17,pjm_capacity_cost_bn,16.4,"PJM auction for delivery year starting Jun 2028, IIR News",Total capacity payments
 2026-07-17,pjm_capacity_cost_datacenter_bn,6.3,"PJM independent market monitor, IIR News",Portion attributed to data centers
+2026-10-15,oracle_cds_5y_bp,288,"Reuters, via FourWeekMBA (Nov 25 2026)",Then a record
+2026-11-25,oracle_cds_5y_bp,356,"CNBC / Wall St Engine, via FourWeekMBA, WorldAttention, Wisevoter (Nov 25-28 2026)","Record; one source dates it Nov 24, one quotes 360"
+2026-11-25,coreweave_bond_yield_pct,17.41,"BondTerminal, CRWV 9.25% 2030 notes, price date Nov 25 2026","Yield to worst; earlier 14.8% reading was from an unspecified bond"
+2026-11-14,h100_rental_usd_hr,3.13,"Silicon Data SDH100RT index page, read Nov 28 2026",November high
+2026-11-28,h100_rental_usd_hr,3.07,"Silicon Data SDH100RT index page, read Nov 28 2026",
+2026-10-24,b200_rental_usd_hr,6.45,"Silicon Data SDB200RT, index list read Oct 24 2026, via FourWeekMBA",
+2026-11-19,b200_rental_usd_hr,6.94,"Silicon Data SDB200RT, via AI Business Weekly (Nov 20 2026)","Silicon Data pages show conflicting current values; only dated readings entered"
+2026-11-18,aaii_bull_minus_bear,-8.9,"AAII Sentiment Survey, Nov 19 2026",Week ending Nov 18
+2026-11-25,aaii_bull_minus_bear,-8.3,"AAII Sentiment Survey, week ending Nov 25 2026 (37.1% bull, 45.4% bear)",

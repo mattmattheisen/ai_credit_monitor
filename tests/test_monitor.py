@@ -116,11 +116,16 @@ def test_auto_readings_populated_in_demo(demo_state):
 
 
 def test_manual_seed_readings(demo_state):
-    *_, readings = demo_state
-    assert readings["oracle_cds_5y_bp"]["value"] == pytest.approx(296)
-    assert sig.grade("oracle_cds_5y_bp", readings["oracle_cds_5y_bp"]) == "amber"
-    assert readings["h100_rental_usd_hr"]["value"] == pytest.approx(0.0)  # latest is the 6-month high
-    assert sig.grade("coreweave_bond_yield_pct", readings["coreweave_bond_yield_pct"]) == "amber"
+    """Latest CSV row per metric drives the reading; checked against the file itself, not fixed values."""
+    *_, manual, readings = demo_state
+    for key in ["oracle_cds_5y_bp", "coreweave_bond_yield_pct", "cape"]:
+        latest = ds.manual_series(manual, key).iloc[-1]
+        assert readings[key]["value"] == pytest.approx(latest)
+    m = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-03-01", "2026-05-01"]),
+                      "metric": ["h100_rental_usd_hr"] * 3, "value": [2.0, 4.0, 3.0],
+                      "source": ["x"] * 3, "note": [""] * 3})
+    r = sig.manual_reading(sig.SPECS["h100_rental_usd_hr"], m, today=pd.Timestamp("2026-05-02"))
+    assert r["value"] == pytest.approx(25.0)  # 3.0 is 25% below the 4.0 high
 
 
 def test_staleness_flag():
