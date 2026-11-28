@@ -6,22 +6,22 @@
    {
     "peak": "2000-03-24",
     "trough": "2002-10-09",
-    "depth": 47.51584496029137
+    "depth": 47.515872906386605
    },
    {
     "peak": "2007-10-09",
     "trough": "2009-03-09",
-    "depth": 55.189427287855274
+    "depth": 55.189430737155455
    },
    {
     "peak": "2020-02-19",
     "trough": "2020-03-23",
-    "depth": 33.71726378600284
+    "depth": 33.717267130726924
    },
    {
     "peak": "2022-01-03",
     "trough": "2022-10-12",
-    "depth": 24.496387186503064
+    "depth": 24.49640246638236
    }
   ],
   "untestable": [
@@ -47,29 +47,51 @@
    "margin_debt_yoy_pct",
    "sox_fwd_pe"
   ],
-  "fred_log": [
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CM FAILED RuntimeError(\"FRED BAMLC0A0CM failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLH0A0HYM2 FAILED RuntimeError(\"FRED BAMLH0A0HYM2 failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
-   "BAMLC0A0CMEY FAILED RuntimeError(\"FRED BAMLC0A0CMEY failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")"
-  ],
+  "common_sample": {
+   "start": "1999-12-21",
+   "end": "2025-11-25",
+   "base_p_loss20_12m": 17.8,
+   "rows": [
+    {
+     "rule": "Nasdaq vs 200d at Stress",
+     "pct_days": 13.4,
+     "p_loss20_12m": 50.7,
+     "lift": 2.85
+    },
+    {
+     "rule": "SPY below 200d at Stress",
+     "pct_days": 14.6,
+     "p_loss20_12m": 41.2,
+     "lift": 2.31
+    },
+    {
+     "rule": "SPY off high at Stress",
+     "pct_days": 22.9,
+     "p_loss20_12m": 40.1,
+     "lift": 2.25
+    },
+    {
+     "rule": "Nasdaq Stress, SPY 200d NOT at Stress",
+     "pct_days": 2.7,
+     "p_loss20_12m": 64.8,
+     "lift": 3.64
+    },
+    {
+     "rule": "SPY 200d Stress, Nasdaq NOT at Stress",
+     "pct_days": 4.0,
+     "p_loss20_12m": 25.3,
+     "lift": 1.42
+    },
+    {
+     "rule": "Nasdaq Stress, neither SPY rule at Stress",
+     "pct_days": 1.0,
+     "p_loss20_12m": 47.6,
+     "lift": 2.67
+    }
+   ]
+  },
+  "fred_note": "Credit spreads not tested: FRED does not respond to GitHub Actions servers, and since April 2026 FRED carries only 3 years of ICE BofA history.",
+  "fred_log": [],
   "fred_ranges": {}
  },
  "results": [
@@ -182,29 +204,37 @@
      "peak": "2000-03-24",
      "trough": "2002-10-09",
      "depth": 47.5,
-     "first_red": "1999-03-25",
-     "days_vs_peak": -365
+     "onset": "2000-10-30",
+     "days_vs_peak": 220,
+     "loss_from_onset_12m": 29.9,
+     "carried_in": "1999-03-17"
     },
     {
      "peak": "2007-10-09",
      "trough": "2009-03-09",
      "depth": 55.2,
-     "first_red": null,
-     "days_vs_peak": null
+     "onset": null,
+     "days_vs_peak": null,
+     "loss_from_onset_12m": null,
+     "carried_in": null
     },
     {
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": "2019-12-17",
-     "days_vs_peak": -64
+     "onset": "2019-12-17",
+     "days_vs_peak": -64,
+     "loss_from_onset_12m": 29.5,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": null,
-     "days_vs_peak": null
+     "onset": null,
+     "days_vs_peak": null,
+     "loss_from_onset_12m": null,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -335,15 +365,19 @@
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": "2020-03-09",
-     "days_vs_peak": 19
+     "onset": "2020-03-09",
+     "days_vs_peak": 19,
+     "loss_from_onset_12m": 18.2,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": "2022-06-13",
-     "days_vs_peak": 161
+     "onset": "2022-06-13",
+     "days_vs_peak": 161,
+     "loss_from_onset_12m": 4.1,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -396,13 +430,13 @@
     "green": {
      "pct_days": 48.3,
      "p_loss20_12m": 7.1,
-     "p_loss10_6m": 20.7,
-     "median_ret_12m": 16.3
+     "p_loss10_6m": 20.8,
+     "median_ret_12m": 16.4
     },
     "amber": {
      "pct_days": 35.4,
      "p_loss20_12m": 5.3,
-     "p_loss10_6m": 30.0,
+     "p_loss10_6m": 29.9,
      "median_ret_12m": 16.9
     },
     "red": {
@@ -439,8 +473,10 @@
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": "2022-05-11",
-     "days_vs_peak": 128
+     "onset": "2022-05-11",
+     "days_vs_peak": 128,
+     "loss_from_onset_12m": 8.4,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -520,22 +556,28 @@
      "peak": "2007-10-09",
      "trough": "2009-03-09",
      "depth": 55.2,
-     "first_red": null,
-     "days_vs_peak": null
+     "onset": null,
+     "days_vs_peak": null,
+     "loss_from_onset_12m": null,
+     "carried_in": null
     },
     {
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": null,
-     "days_vs_peak": null
+     "onset": null,
+     "days_vs_peak": null,
+     "loss_from_onset_12m": null,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": null,
-     "days_vs_peak": null
+     "onset": null,
+     "days_vs_peak": null,
+     "loss_from_onset_12m": null,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -686,29 +728,37 @@
      "peak": "2000-03-24",
      "trough": "2002-10-09",
      "depth": 47.5,
-     "first_red": "2000-05-23",
-     "days_vs_peak": 60
+     "onset": "2000-05-23",
+     "days_vs_peak": 60,
+     "loss_from_onset_12m": 19.2,
+     "carried_in": null
     },
     {
      "peak": "2007-10-09",
      "trough": "2009-03-09",
      "depth": 55.2,
-     "first_red": "2008-01-22",
-     "days_vs_peak": 105
+     "onset": "2008-01-22",
+     "days_vs_peak": 105,
+     "loss_from_onset_12m": 41.4,
+     "carried_in": null
     },
     {
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": "2020-03-12",
-     "days_vs_peak": 22
+     "onset": "2020-03-12",
+     "days_vs_peak": 22,
+     "loss_from_onset_12m": 9.6,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": "2022-02-23",
-     "days_vs_peak": 51
+     "onset": "2022-02-23",
+     "days_vs_peak": 51,
+     "loss_from_onset_12m": 14.5,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -859,29 +909,37 @@
      "peak": "2000-03-24",
      "trough": "2002-10-09",
      "depth": 47.5,
-     "first_red": "2000-10-11",
-     "days_vs_peak": 201
+     "onset": "2000-10-11",
+     "days_vs_peak": 201,
+     "loss_from_onset_12m": 27.9,
+     "carried_in": null
     },
     {
      "peak": "2007-10-09",
      "trough": "2009-03-09",
      "depth": 55.2,
-     "first_red": "2008-01-08",
-     "days_vs_peak": 91
+     "onset": "2008-01-08",
+     "days_vs_peak": 91,
+     "loss_from_onset_12m": 44.8,
+     "carried_in": null
     },
     {
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": "2020-03-09",
-     "days_vs_peak": 19
+     "onset": "2020-03-09",
+     "days_vs_peak": 19,
+     "loss_from_onset_12m": 18.2,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": "2022-03-07",
-     "days_vs_peak": 63
+     "onset": "2022-03-07",
+     "days_vs_peak": 63,
+     "loss_from_onset_12m": 14.0,
+     "carried_in": null
     }
    ],
    "threshold_grid": [
@@ -1047,29 +1105,37 @@
      "peak": "2000-03-24",
      "trough": "2002-10-09",
      "depth": 47.5,
-     "first_red": "1999-09-29",
-     "days_vs_peak": -177
+     "onset": "1999-09-29",
+     "days_vs_peak": -177,
+     "loss_from_onset_12m": 1.5,
+     "carried_in": null
     },
     {
      "peak": "2007-10-09",
      "trough": "2009-03-09",
      "depth": 55.2,
-     "first_red": "2008-01-08",
-     "days_vs_peak": 91
+     "onset": "2008-01-08",
+     "days_vs_peak": 91,
+     "loss_from_onset_12m": 44.8,
+     "carried_in": null
     },
     {
      "peak": "2020-02-19",
      "trough": "2020-03-23",
      "depth": 33.7,
-     "first_red": "2020-02-27",
-     "days_vs_peak": 8
+     "onset": "2020-02-27",
+     "days_vs_peak": 8,
+     "loss_from_onset_12m": 24.6,
+     "carried_in": null
     },
     {
      "peak": "2022-01-03",
      "trough": "2022-10-12",
      "depth": 24.5,
-     "first_red": "2022-02-22",
-     "days_vs_peak": 50
+     "onset": "2022-02-22",
+     "days_vs_peak": 50,
+     "loss_from_onset_12m": 16.0,
+     "carried_in": null
     }
    ],
    "threshold_grid": [

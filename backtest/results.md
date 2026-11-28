@@ -23,23 +23,40 @@ Lift = P(event | Stress) / P(event on any day). p-value from 1,000 circular shif
 |---|---|---|---|---|
 | orcl_vs_msft_dd | 18.7 | 18.4 | 36.6 | 22.4 |
 | bizd_dd | 24.3 | 13.7 | 1.5 | 20.1 |
-| owl_dd | 20.7 | 30.0 | 0.0 | 21.5 |
+| owl_dd | 20.8 | 29.9 | 0.0 | 21.5 |
 | spy_vs_rsp_gap | 22.6 | 5.6 | None | 21.5 |
 | qqq_vs_200d | 18.3 | 34.1 | 62.2 | 26.2 |
 | base_spy_below_200d | 16.1 | 40.2 | 51.1 | 22.9 |
 | base_spy_off_high | 15.3 | 24.9 | 47.4 | 22.4 |
 
-## First Stress reading vs. each bear market peak (negative days = before the peak; -365d means already at Stress a year before)
+## Stress onsets vs. each bear market peak
+
+Onset = start of the first Stress episode beginning between 1 year before the peak and the trough. Negative days = before the peak. In brackets: SPY's worst decline over the 12 months after that onset. 'none' = no new Stress episode in that window.
 
 | Indicator | 2000-03 (-48%) | 2007-10 (-55%) | 2020-02 (-34%) | 2022-01 (-24%) |
 |---|---|---|---|---|
-| orcl_vs_msft_dd | -365d | none | -64d | none |
-| bizd_dd | n/a | n/a | +19d | +161d |
-| owl_dd | n/a | n/a | n/a | +128d |
+| orcl_vs_msft_dd | +220d [29.9%] | none | -64d [29.5%] | none |
+| bizd_dd | n/a | n/a | +19d [18.2%] | +161d [4.1%] |
+| owl_dd | n/a | n/a | n/a | +128d [8.4%] |
 | spy_vs_rsp_gap | n/a | none | none | none |
-| qqq_vs_200d | +60d | +105d | +22d | +51d |
-| base_spy_below_200d | +201d | +91d | +19d | +63d |
-| base_spy_off_high | -177d | +91d | +8d | +50d |
+| qqq_vs_200d | +60d [19.2%] | +105d [41.4%] | +22d [9.6%] | +51d [14.5%] |
+| base_spy_below_200d | +201d [27.9%] | +91d [44.8%] | +19d [18.2%] | +63d [14.0%] |
+| base_spy_off_high | -177d [1.5%] | +91d [44.8%] | +8d [24.6%] | +50d [16.0%] |
+
+- orcl_vs_msft_dd: an episode that began 1999-03-17 was still at Stress one year before the 2000-03 peak
+
+## Same-date comparison: Nasdaq rule vs. free SPY rules (1999 onward)
+
+All rows use identical dates. Base rate of Event A on these dates: 17.8%.
+
+| Rule | Days | P(A) | Lift |
+|---|---|---|---|
+| Nasdaq vs 200d at Stress | 13.4% | 50.7 | 2.85 |
+| SPY below 200d at Stress | 14.6% | 41.2 | 2.31 |
+| SPY off high at Stress | 22.9% | 40.1 | 2.25 |
+| Nasdaq Stress, SPY 200d NOT at Stress | 2.7% | 64.8 | 3.64 |
+| SPY 200d Stress, Nasdaq NOT at Stress | 4.0% | 25.3 | 1.42 |
+| Nasdaq Stress, neither SPY rule at Stress | 1.0% | 47.6 | 2.67 |
 
 ## Threshold sensitivity (lift of Event A above each percentile cutoff)
 
@@ -61,4 +78,6 @@ Lift = P(event | Stress) / P(event on any day). p-value from 1,000 circular shif
 - **base_spy_below_200d**: 1998-08-31→1998-10-14 (next-12m loss -1.0%); 2000-10-11→2001-11-12 (next-12m loss 27.9%); 2002-01-29→2002-02-22 (next-12m loss 28.4%); 2002-04-29→2003-03-14 (next-12m loss 26.3%); 2008-01-08→2009-05-15 (next-12m loss 44.8%); 2010-06-29→2010-08-31 (next-12m loss 1.9%); 2011-08-04→2011-11-28 (next-12m loss 8.1%); 2015-08-24→2015-10-01 (next-12m loss 2.4%); 2016-01-08→2016-02-16 (next-12m loss 4.7%); 2018-12-14→2019-01-14 (next-12m loss 9.5%); 2020-03-09→2020-05-13 (next-12m loss 18.2%); 2022-03-07→2022-12-28 (next-12m loss 14.0%); 2025-04-03→2025-04-23 (next-12m loss 7.5%); 2026-11-20→2026-11-20 (next-12m loss None%)
 - **base_spy_off_high**: 1997-04-11→1997-04-11 (next-12m loss -1.3%); 1997-10-27→1997-10-27 (next-12m loss -3.2%); 1998-08-14→1998-10-16 (next-12m loss 9.5%); 1999-09-29→1999-10-19 (next-12m loss 1.5%); 2000-04-14→2000-05-26 (next-12m loss 18.0%); 2000-10-11→2003-05-27 (next-12m loss 27.9%); 2008-01-08→2009-09-25 (next-12m loss 44.8%); 2010-05-20→2010-09-01 (next-12m loss 4.5%); 2011-08-04→2011-12-19 (next-12m loss 8.1%); 2015-08-24→2015-09-29 (next-12m loss 2.4%); 2016-01-13→2016-02-12 (next-12m loss 3.2%); 2018-02-08→2018-02-08 (next-12m loss 7.3%); 2018-12-14→2019-01-16 (next-12m loss 9.5%); 2020-02-27→2020-06-26 (next-12m loss 24.6%); 2022-02-22→2023-03-30 (next-12m loss 16.0%); 2025-03-13→2025-04-24 (next-12m loss 9.7%); 2026-11-20→2026-11-20 (next-12m loss None%)
 
-Not testable (no long history): capex_to_ocf, oracle_cds_5y_bp, coreweave_bond_yield_pct, ig_oas_widening, hy_oas_widening, ig_effective_yield, bizd_price_to_nav, h100_rental_usd_hr, b200_rental_usd_hr, dc_vacancy_pct, memory_price_mom_pct, tsmc_rev_yoy_pct, rev_minus_capex_growth, roic_avg, cloud_rev_growth_yoy_pct, anthropic_rev_growth_qoq_pct, open_weight_share_pct, top10_weight, cape, margin_debt_yoy_pct, sox_fwd_pe
+Not testable: capex_to_ocf, oracle_cds_5y_bp, coreweave_bond_yield_pct, ig_oas_widening, hy_oas_widening, ig_effective_yield, bizd_price_to_nav, h100_rental_usd_hr, b200_rental_usd_hr, dc_vacancy_pct, memory_price_mom_pct, tsmc_rev_yoy_pct, rev_minus_capex_growth, roic_avg, cloud_rev_growth_yoy_pct, anthropic_rev_growth_qoq_pct, open_weight_share_pct, top10_weight, cape, margin_debt_yoy_pct, sox_fwd_pe
+
+Credit spreads not tested: FRED does not respond to GitHub Actions servers, and since April 2026 FRED carries only 3 years of ICE BofA history.
