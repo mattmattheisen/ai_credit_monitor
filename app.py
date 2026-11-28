@@ -16,10 +16,12 @@ import config
 import data_sources as ds
 import demo_data
 import signals as sig
+import ui
 
 st.set_page_config(page_title="AI Credit Cycle Monitor", layout="wide")
+st.markdown(ui.CSS, unsafe_allow_html=True)
 
-COLORS = {"green": "#2e7d32", "amber": "#ed8f03", "red": "#c62828", "nodata": "#9e9e9e", "info": "#5c7a99"}
+COLORS = {"green": ui.GREEN, "amber": ui.YELLOW, "red": ui.RED, "nodata": ui.DIM, "info": ui.STEEL}
 LABELS = {"green": "Calm", "amber": "Caution", "red": "Stress", "nodata": "No data", "info": "Context"}
 LINK_NAMES = {k: n for k, n, _ in config.LINKS}
 
@@ -82,35 +84,46 @@ def load_all(demo: bool):
 # UI helpers
 # ---------------------------------------------------------------------------
 
-def badge(status: str) -> str:
-    return (f"<span style='background:{COLORS[status]};color:white;padding:2px 10px;"
-            f"border-radius:10px;font-size:0.8rem;font-weight:600'>{LABELS[status]}</span>")
+def html(s: str):
+    st.markdown(s, unsafe_allow_html=True)
 
 
-def indicator_row(spec: dict, reading: dict, status: str):
-    c1, c2 = st.columns([1, 5])
-    c1.markdown(badge(status), unsafe_allow_html=True)
-    tag = " · *manual*" if spec["kind"] == "manual" else ""
-    c2.markdown(f"**{spec['label']}**{tag}  \n{reading['detail']}")
-
-
-def line_chart(series: dict, title: str, yaxis: str, hlines=None, height=320, key=None):
+def line_chart(series: dict, title: str, yaxis: str, hlines=None, height=280, key=None):
     fig = go.Figure()
     drew = False
     for name, s in series.items():
         if s is None or s.dropna().empty:
             continue
         mode = "lines+markers" if len(s.dropna()) < 30 else "lines"
-        fig.add_trace(go.Scatter(x=s.index, y=s.values, name=name, mode=mode))
+        fig.add_trace(go.Scatter(x=s.index, y=s.values, name=name, mode=mode, line=dict(width=1.4),
+                                 marker=dict(size=5)))
         drew = True
     if not drew:
-        st.caption(f"{title}: no data yet.")
+        html(f"<div class='t-cap'>{ui.esc(title.upper())}: NO DATA YET</div>")
         return
     for y, label, color in (hlines or []):
-        fig.add_hline(y=y, line_dash="dot", line_color=color, annotation_text=label, annotation_position="top left")
-    fig.update_layout(title=title, height=height, margin=dict(l=10, r=10, t=40, b=10), yaxis_title=yaxis,
-                      hovermode="x unified", legend=dict(orientation="h", y=-0.2))
-    st.plotly_chart(fig, width="stretch", key=key)
+        fig.add_hline(y=y, line_dash="dot", line_width=1, line_color=color, annotation_text=label.upper(),
+                      annotation_position="top left", annotation_font=dict(color=color, size=10))
+    unit = f"  [{yaxis}]" if yaxis else ""
+    fig.update_layout(title=dict(text=title.upper() + unit, font=dict(color=ui.AMBER, size=12)),
+                      height=height, margin=dict(l=8, r=8, t=30, b=8),
+                      hovermode="x unified", showlegend=sum(1 for v in series.values()
+                                                            if v is not None and not v.dropna().empty) > 1,
+                      legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom"))
+    pts = pd.concat([v.dropna() for v in series.values() if v is not None and not v.dropna().empty])
+    if pts.index.nunique() < 3:  # few manual readings: give the date axis a sensible span
+        lo, hi = pts.index.min(), pts.index.max()
+        fig.update_xaxes(type="date", range=[lo - pd.Timedelta(days=45), hi + pd.Timedelta(days=45)])
+    st.plotly_chart(fig, width="stretch", key=key, config={"displayModeBar": False})
+
+
+def chart_pair(left, right):
+    """Draw two charts side by side; each arg is a zero-arg callable."""
+    c1, c2 = st.columns(2)
+    with c1:
+        left()
+    with c2:
+        right()
 
 
 def rebased(prices, cols):
@@ -135,15 +148,15 @@ def bn(x):
 # Sidebar and data
 # ---------------------------------------------------------------------------
 
-st.sidebar.title("AI Credit Cycle Monitor")
+st.sidebar.markdown("### AI Credit Monitor")
 demo = st.sidebar.toggle("Demo mode (synthetic data)", value=os.environ.get("AI_MONITOR_DEMO") == "1")
-if st.sidebar.button("Refresh data now"):
+if st.sidebar.button("Refresh data"):
     st.cache_data.clear()
-st.sidebar.caption("Automated: FRED, Yahoo Finance (yfinance), SEC EDGAR XBRL, State Street SPY holdings. "
-                   "Everything marked *manual* comes from manual_inputs.csv.")
-st.sidebar.caption(f"SEC User-Agent: `{config.SEC_USER_AGENT}`")
+st.sidebar.caption("AUTO: FRED · Yahoo Finance · SEC EDGAR · State Street SPY holdings. "
+                   "MANUAL: manual_inputs.csv")
+st.sidebar.caption(f"SEC UA: {config.SEC_USER_AGENT}")
 if "contact@example.com" in config.SEC_USER_AGENT and not demo:
-    st.sidebar.warning("Set SEC_USER_AGENT to your name and email; the SEC may block the default.")
+    st.sidebar.warning("Set SEC_USER_AGENT (name + email) in Render → Environment.")
 
 fred, prices, funds, holdings, errors = load_all(demo)
 manual = ds.load_manual()
@@ -152,16 +165,15 @@ readings = sig.compute_readings(fred, prices, funds, agg, holdings, manual)
 status = {k: sig.grade(k, r) for k, r in readings.items()}
 by_link = {k: [s for s in config.INDICATORS if s["link"] == k] for k, _, _ in config.LINKS}
 link_status = {k: sig.link_status([status[s["key"]] for s in specs]) for k, specs in by_link.items()}
-
-if demo:
-    st.warning("DEMO MODE: FRED, price, EDGAR and holdings data below are synthetic. Manual entries are your real "
-               "saved readings. Turn off the toggle for live data.")
-if errors:
-    with st.expander(f"{len(errors)} data source issue(s)", expanded=False):
-        for e in errors:
-            st.write("• " + e)
-
 stale = [s["label"] for s in config.INDICATORS if readings[s["key"]].get("stale")]
+
+now_ct = pd.Timestamp.now(tz="America/Chicago")
+html(ui.top_bar("AI CREDIT CYCLE MONITOR  <GO>",
+                f"{'DEMO DATA' if demo else 'LIVE'}  |  {now_ct:%d-%b-%Y %H:%M} CT"))
+if errors:
+    with st.expander(f"{len(errors)} DATA SOURCE ISSUE(S)", expanded=False):
+        for e in errors:
+            html(ui.msg(e, "ERR"))
 
 # ---------------------------------------------------------------------------
 # Tabs
@@ -170,43 +182,89 @@ stale = [s["label"] for s in config.INDICATORS if readings[s["key"]].get("stale"
 tab_names = ["Overview"] + [n for _, n, _ in config.LINKS] + ["Annual checks", "Manual data", "Method"]
 tabs = dict(zip(tab_names, st.tabs(tab_names)))
 
+def last_level(series):
+    s = series.dropna() if series is not None else pd.Series(dtype=float)
+    return (float(s.iloc[-1]), s.index[-1]) if not s.empty else (None, None)
+
+
+def quote(label, value_text, key, sub=""):
+    return (label, value_text, status.get(key, "nodata"), sub)
+
+
+def asof(r):
+    return r["as_of"].strftime("%d-%b-%y") if r.get("as_of") is not None else ""
+
+
 with tabs["Overview"]:
-    st.header("Where the chain stands")
-    st.caption("Each link shows its worst-graded indicator. There is deliberately no composite score: "
-               "the links can disagree, and the disagreement is the information.")
-    for row in (config.LINKS[:3], config.LINKS[3:]):
-        cols = st.columns(3)
-        for col, (k, name, question) in zip(cols, row):
-            with col.container(border=True):
-                st.markdown(f"#### {name}")
-                st.markdown(badge(link_status[k]), unsafe_allow_html=True)
-                st.caption(question)
-                counts = pd.Series([status[s["key"]] for s in by_link[k]]).value_counts()
-                st.caption(" · ".join(f"{counts[c]} {LABELS[c].lower()}" for c in
-                                      ["red", "amber", "green", "info", "nodata"] if c in counts))
-    note = sig.disagreement_note(link_status)
-    if note:
-        st.info(note)
-    if stale:
-        st.warning(f"{len(stale)} manual reading(s) are stale: " + "; ".join(stale))
-    st.subheader("All indicators")
-    table = pd.DataFrame([{
-        "Link": LINK_NAMES[s["link"]], "Indicator": s["label"], "Status": LABELS[status[s["key"]]],
-        "Reading": sig._fmt(readings[s["key"]]["value"], s["unit"]),
-        "Source": "manual" if s["kind"] == "manual" else "auto",
-        "Stale": "yes" if readings[s["key"]].get("stale") else "",
-    } for s in config.INDICATORS])
-    st.dataframe(table, hide_index=True, width="stretch",
-                 column_config={"Status": st.column_config.TextColumn(width="small")})
+    ig_lvl, _ = last_level(fred.get("BAMLC0A0CM"))
+    hy_lvl, _ = last_level(fred.get("BAMLH0A0HYM2"))
+    h100, h100_d = last_level(ds.manual_series(manual, "h100_rental_usd_hr"))
+    R = readings
+    f = sig._fmt
+    html(ui.quote_strip([
+        quote("Capex/OCF", f(R["capex_to_ocf"]["value"], "x"), "capex_to_ocf", "5 hyperscalers TTM"),
+        quote("ORCL 5Y CDS", f(R["oracle_cds_5y_bp"]["value"], "bp"), "oracle_cds_5y_bp", asof(R["oracle_cds_5y_bp"])),
+        quote("CRWV bond yld", f(R["coreweave_bond_yield_pct"]["value"], "%"), "coreweave_bond_yield_pct",
+              asof(R["coreweave_bond_yield_pct"])),
+        quote("IG OAS", "—" if ig_lvl is None else f"{ig_lvl:.0f} bp", "ig_oas_widening",
+              "" if R["ig_oas_widening"]["value"] is None else f"+{R['ig_oas_widening']['value']:.0f} vs 1y low"),
+        quote("HY OAS", "—" if hy_lvl is None else f"{hy_lvl:.0f} bp", "hy_oas_widening",
+              "" if R["hy_oas_widening"]["value"] is None else f"+{R['hy_oas_widening']['value']:.0f} vs 1y low"),
+        quote("SOFR", f(R["sofr"]["value"], "%"), "sofr", asof(R["sofr"])),
+        quote("H100 $/hr", "—" if h100 is None else f"${h100:.2f}", "h100_rental_usd_hr",
+              "" if h100_d is None else f"{h100_d:%d-%b-%y}"),
+        quote("Rev−Capex gr", f(R["rev_minus_capex_growth"]["value"], "pp"), "rev_minus_capex_growth", "TTM YoY"),
+        quote("Top-10 wt", f(R["top10_weight"]["value"], "%"), "top10_weight", "S&P 500"),
+        quote("QQQ vs 200D", f(R["qqq_vs_200d"]["value"], "%"), "qqq_vs_200d", "Nasdaq 100"),
+    ]))
+
+    left, right = st.columns([3, 2])
+    with left:
+        st.markdown("## Chain status")
+        rows = []
+        for k, name, question in config.LINKS:
+            c = pd.Series([status[s["key"]] for s in by_link[k]]).value_counts()
+            rows.append([name.upper(), ui.flag(link_status[k]), c.get("red", 0), c.get("amber", 0),
+                         c.get("green", 0), c.get("info", 0) + c.get("nodata", 0), question])
+        html(ui.table(["Link", "Status", "Str", "Cau", "Calm", "Oth", "Question"], rows,
+                      num_cols=(2, 3, 4, 5), dim_cols=(6,), raw_cols=(1,)))
+        html("<div class='t-cap'>Each link shows its worst-graded indicator. No composite score: "
+             "when links disagree, the disagreement is the information.</div>")
+    with right:
+        st.markdown("## Messages")
+        note = sig.disagreement_note(link_status)
+        if note:
+            html(ui.msg(note, "SIGNAL"))
+        if stale:
+            html(ui.msg(f"{len(stale)} manual reading(s) stale: " + "; ".join(stale), "STALE"))
+        if demo:
+            html(ui.msg("Demo mode: FRED, price, EDGAR and holdings series are synthetic.", "DEMO"))
+        if errors:
+            html(ui.msg(f"{len(errors)} data source issue(s); see the bar at top.", "ERR"))
+        if not (note or stale or demo or errors):
+            html(ui.msg("No messages.", "OK"))
+
+    st.markdown("## Monitor")
+    rows = [[LINK_NAMES[s["link"]].upper(), s["label"], ui.flag(status[s["key"]]),
+             f(readings[s["key"]]["value"], s["unit"]), asof(readings[s["key"]]),
+             ("MAN" if s["kind"] == "manual" else "AUTO") + (" *STALE" if readings[s["key"]].get("stale") else "")]
+            for s in config.INDICATORS]
+    html(ui.table(["Link", "Indicator", "Status", "Reading", "As of", "Src"], rows,
+                  num_cols=(3,), dim_cols=(4, 5), raw_cols=(2,)))
 
 
 def link_header(k):
     name = LINK_NAMES[k]
     question = next(q for kk, _, q in config.LINKS if kk == k)
-    st.header(f"{name}: {question}")
-    for s in by_link[k]:
-        indicator_row(s, readings[s["key"]], status[s["key"]])
-    st.divider()
+    st.markdown(f"## {name} — {question}")
+    rows = [[ui.flag(status[s["key"]]), s["label"], sig._fmt(readings[s["key"]]["value"], s["unit"]),
+             readings[s["key"]]["detail"], "MAN" if s["kind"] == "manual" else "AUTO"] for s in by_link[k]]
+    html(ui.table(["Status", "Indicator", "Reading", "Detail", "Src"], rows,
+                  num_cols=(2,), dim_cols=(3, 4), raw_cols=(0,)))
+
+
+def cap(text):
+    html(f"<div class='t-cap'>{ui.esc(text)}</div>")
 
 
 with tabs["Funding"]:
@@ -215,100 +273,120 @@ with tabs["Funding"]:
         a = agg.copy()
         a.index = a.index.to_timestamp(how="end").normalize()
         complete = a["complete_ttm"].fillna(False).astype(bool)
-        line_chart({"Capex ÷ OCF (TTM)": a["capex_to_ocf_ttm"].where(complete)},
-                   "Combined capex as a share of operating cash flow", "ratio",
-                   hlines=[(1.0, "100%: capex = all operating cash", COLORS["red"]),
-                           (0.4, "~40%: prior 10-yr average", COLORS["green"])], key="f1")
-        line_chart({"Capex (TTM)": a["capex_ttm"].where(complete) / 1e9,
-                    "Operating cash flow (TTM)": a["ocf_ttm"].where(complete) / 1e9,
-                    "Free cash flow (TTM)": a["fcf_ttm"].where(complete) / 1e9},
-                   "Five hyperscalers combined, $B", "$B", key="f2")
+        chart_pair(
+            lambda: line_chart({"Capex ÷ OCF (TTM)": a["capex_to_ocf_ttm"].where(complete)},
+                               "Capex as share of operating cash flow", "ratio",
+                               hlines=[(1.0, "100% = all operating cash", COLORS["red"]),
+                                       (0.4, "~40% prior 10-yr avg", COLORS["green"])], key="f1"),
+            lambda: line_chart({"Capex": a["capex_ttm"].where(complete) / 1e9,
+                                "Op. cash flow": a["ocf_ttm"].where(complete) / 1e9,
+                                "Free cash flow": a["fcf_ttm"].where(complete) / 1e9},
+                               "Five hyperscalers combined, TTM $B", "$B", key="f2"))
+        st.markdown("## By company")
         rows = []
-        for tkr, f in funds.items():
-            name = config.HYPERSCALERS[tkr][1]
-            if f is None:
-                rows.append({"Company": name})
+        for tkr, fu in funds.items():
+            if fu is None:
+                rows.append([tkr, "—", "—", "—", "—", "—", "—"])
                 continue
-            c = f["capex_ttm"].iloc[-1] if not f["capex_ttm"].empty else None
-            o = f["ocf_ttm"].iloc[-1] if not f["ocf_ttm"].empty else None
-            rows.append({"Company": name, "Capex TTM": bn(c), "OCF TTM": bn(o),
-                         "Capex ÷ OCF": "—" if not c or not o else f"{c / o:.0%}",
-                         "Long-term debt": bn(f["debt"].iloc[-1]) if not f["debt"].empty else "—",
-                         "Backlog (RPO)": bn(f["rpo"].iloc[-1]) if not f["rpo"].empty else "—",
-                         "As of": f["capex_ttm"].index[-1].date() if not f["capex_ttm"].empty else "—"})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("Fiscal quarters are mapped to calendar quarters (Oracle's end a month off); combined figures "
-                   "only for quarters where all five reported. Cash capex excludes finance leases and "
-                   "off-balance-sheet SPV builds such as Meta's Hyperion.")
+            c = fu["capex_ttm"].iloc[-1] if not fu["capex_ttm"].empty else None
+            o = fu["ocf_ttm"].iloc[-1] if not fu["ocf_ttm"].empty else None
+            rows.append([tkr, bn(c), bn(o), "—" if not c or not o else f"{c / o:.0%}",
+                         bn(fu["debt"].iloc[-1]) if not fu["debt"].empty else "—",
+                         bn(fu["rpo"].iloc[-1]) if not fu["rpo"].empty else "—",
+                         f"{fu['capex_ttm'].index[-1]:%d-%b-%y}" if not fu["capex_ttm"].empty else "—"])
+        html(ui.table(["Ticker", "Capex TTM", "OCF TTM", "Capex/OCF", "LT debt", "Backlog (RPO)", "As of"], rows,
+                      num_cols=(1, 2, 3, 4, 5), dim_cols=(6,)))
+        cap("Fiscal quarters mapped to calendar quarters (Oracle's end a month off); combined figures only where all "
+            "five reported. Cash capex excludes finance leases and off-balance-sheet SPV builds (e.g. Meta Hyperion).")
     else:
-        st.info("No EDGAR data loaded.")
+        html(ui.msg("No EDGAR data loaded.", "ERR"))
 
 with tabs["Credit markets"]:
     link_header("credit")
-    line_chart({"Oracle 5-yr CDS": ds.manual_series(manual, "oracle_cds_5y_bp")}, "Oracle 5-yr CDS (manual)", "bp",
-               hlines=thresholds_for("oracle_cds_5y_bp"), key="c1")
-    line_chart({"CoreWeave bond yield": ds.manual_series(manual, "coreweave_bond_yield_pct")},
-               "CoreWeave bond yield (manual)", "%", hlines=thresholds_for("coreweave_bond_yield_pct"), key="c2")
-    line_chart({"IG OAS": fred.get("BAMLC0A0CM"), "BBB OAS": fred.get("BAMLC0A4CBBB")},
-               "Investment-grade spreads (FRED)", "bp", key="c3")
-    line_chart({"High-yield OAS": fred.get("BAMLH0A0HYM2")}, "High-yield spread (FRED)", "bp", key="c4")
-    line_chart({"IG effective yield": fred.get("BAMLC0A0CMEY"), "SOFR": fred.get("SOFR")},
-               "Borrowing costs (FRED)", "%", key="c5")
-    if prices is not None and {"ORCL", "MSFT"} <= set(prices.columns):
-        ratio = (prices["ORCL"] / prices["MSFT"]).dropna()
-        line_chart({"ORCL ÷ MSFT": ratio / ratio.iloc[0] * 100}, "Oracle relative to Microsoft (start = 100)",
-                   "index", key="c6")
+    chart_pair(
+        lambda: line_chart({"ORCL 5Y CDS": ds.manual_series(manual, "oracle_cds_5y_bp")}, "Oracle 5Y CDS (manual)",
+                           "bp", hlines=thresholds_for("oracle_cds_5y_bp"), key="c1"),
+        lambda: line_chart({"CRWV yield": ds.manual_series(manual, "coreweave_bond_yield_pct")},
+                           "CoreWeave bond yield (manual)", "%", hlines=thresholds_for("coreweave_bond_yield_pct"),
+                           key="c2"))
+    chart_pair(
+        lambda: line_chart({"IG OAS": fred.get("BAMLC0A0CM"), "BBB OAS": fred.get("BAMLC0A4CBBB")},
+                           "Investment-grade spreads", "bp", key="c3"),
+        lambda: line_chart({"HY OAS": fred.get("BAMLH0A0HYM2")}, "High-yield spread", "bp", key="c4"))
+
+    def orcl_ratio():
+        if prices is not None and {"ORCL", "MSFT"} <= set(prices.columns):
+            ratio = (prices["ORCL"] / prices["MSFT"]).dropna()
+            line_chart({"ORCL/MSFT": ratio / ratio.iloc[0] * 100}, "Oracle relative to Microsoft (=100)", "idx",
+                       key="c6")
+    chart_pair(
+        lambda: line_chart({"IG eff. yield": fred.get("BAMLC0A0CMEY"), "SOFR": fred.get("SOFR")},
+                           "Borrowing costs", "%", key="c5"),
+        orcl_ratio)
 
 with tabs["Private credit"]:
     link_header("private")
-    line_chart(rebased(prices, ["BIZD", "OWL", "ARCC"]), "BDC ETF, Blue Owl and Ares Capital (start = 100)",
-               "index", key="p1")
-    line_chart({"BDC price ÷ NAV": ds.manual_series(manual, "bizd_price_to_nav")}, "BDC price ÷ NAV (manual)", "×",
-               hlines=[(1.0, "Par", COLORS["green"]), (0.85, "Stress", COLORS["red"])], key="p2")
-    st.caption("Also worth recording by hand each quarter: non-traded BDC redemption requests versus their caps, "
-               "and strong-tenant SPV bonds (Meta's Beignet) versus weak-tenant ones, from FINRA TRACE.")
+    chart_pair(
+        lambda: line_chart(rebased(prices, ["BIZD", "OWL", "ARCC"]), "BIZD · OWL · ARCC (=100)", "idx", key="p1"),
+        lambda: line_chart({"BDC P/NAV": ds.manual_series(manual, "bizd_price_to_nav")}, "BDC price / NAV (manual)",
+                           "x", hlines=[(1.0, "Par", COLORS["green"]), (0.85, "Stress", COLORS["red"])], key="p2"))
+    cap("Also record by hand each quarter: non-traded BDC redemption requests vs caps, and strong-tenant SPV bonds "
+        "(Meta Beignet) vs weak-tenant ones, from FINRA TRACE.")
 
 with tabs["Utilization & supply"]:
     link_header("supply")
-    line_chart({"H100": ds.manual_series(manual, "h100_rental_usd_hr"),
-                "B200": ds.manual_series(manual, "b200_rental_usd_hr")}, "GPU rental prices (manual)", "$/GPU-hr",
-               key="s1")
-    line_chart(rebased(prices, ["NVDA", "SMH", "CRWV", "HUT"]), "Suppliers and leveraged builders (start = 100)",
-               "index", key="s2")
-    line_chart({"TSMC revenue YoY": ds.manual_series(manual, "tsmc_rev_yoy_pct"),
-                "Memory prices MoM": ds.manual_series(manual, "memory_price_mom_pct")},
-               "Supply chain (manual)", "%", key="s3")
+    chart_pair(
+        lambda: line_chart({"H100": ds.manual_series(manual, "h100_rental_usd_hr"),
+                            "B200": ds.manual_series(manual, "b200_rental_usd_hr")}, "GPU rental prices (manual)",
+                           "$/hr", key="s1"),
+        lambda: line_chart(rebased(prices, ["NVDA", "SMH", "CRWV", "HUT"]), "Suppliers and leveraged builders (=100)",
+                           "idx", key="s2"))
+    chart_pair(
+        lambda: line_chart({"TSMC rev YoY": ds.manual_series(manual, "tsmc_rev_yoy_pct"),
+                            "Memory MoM": ds.manual_series(manual, "memory_price_mom_pct")},
+                           "Supply chain (manual)", "%", key="s3"),
+        lambda: None)
 
 with tabs["Demand"]:
     link_header("demand")
-    if not agg.empty and "rev_growth_yoy" in agg:
-        a = agg.copy()
-        a.index = a.index.to_timestamp(how="end").normalize()
-        ok = a["complete_8q"].fillna(False).astype(bool)
-        line_chart({"Revenue growth (TTM YoY)": a["rev_growth_yoy"].where(ok),
-                    "Capex growth (TTM YoY)": a["capex_growth_yoy"].where(ok)},
-                   "Five hyperscalers: is revenue keeping up with capex?", "%", key="d1")
-        st.caption("This is a stand-in for Exponential View's 'industry strain' test (AI revenue vs AI investment). "
-                   "Total revenue includes non-AI businesses, so it flatters the picture; cloud segment growth "
-                   "(manual) is the closer measure.")
-    line_chart({"Anthropic QoQ": ds.manual_series(manual, "anthropic_rev_growth_qoq_pct"),
-                "Cloud QoQ (avg)": ds.manual_series(manual, "cloud_rev_growth_qoq_pct")},
-               "Revenue growth (manual)", "%", key="d2")
+
+    def rev_vs_capex():
+        if not agg.empty and "rev_growth_yoy" in agg:
+            a = agg.copy()
+            a.index = a.index.to_timestamp(how="end").normalize()
+            ok = a["complete_8q"].fillna(False).astype(bool)
+            line_chart({"Revenue gr": a["rev_growth_yoy"].where(ok), "Capex gr": a["capex_growth_yoy"].where(ok)},
+                       "Hyperscalers: revenue vs capex growth, TTM YoY", "%", key="d1")
+    chart_pair(
+        rev_vs_capex,
+        lambda: line_chart({"Anthropic QoQ": ds.manual_series(manual, "anthropic_rev_growth_qoq_pct"),
+                            "Cloud QoQ avg": ds.manual_series(manual, "cloud_rev_growth_qoq_pct")},
+                           "Revenue growth (manual)", "%", key="d2"))
+    cap("Stand-in for Exponential View's 'industry strain' test. Total revenue includes non-AI businesses and flatters "
+        "the picture; cloud segment growth (manual) is the closer measure.")
 
 with tabs["Market froth"]:
     link_header("market")
-    if prices is not None and "QQQ" in prices.columns:
-        q = prices["QQQ"].dropna()
-        line_chart({"QQQ": q, "200-day average": q.rolling(200).mean()}, "Nasdaq 100 trend", "price", key="m1")
-    if holdings is not None and not holdings.empty:
-        h = holdings.head(10)
-        fig = go.Figure(go.Bar(x=h["Weight"], y=h["issuer"].str.title(), orientation="h"))
-        fig.update_layout(title="Top 10 S&P 500 weights (%)", height=360, margin=dict(l=10, r=10, t=40, b=10),
-                          yaxis=dict(autorange="reversed"))
-        st.plotly_chart(fig, width="stretch", key="m2")
+
+    def qqq():
+        if prices is not None and "QQQ" in prices.columns:
+            q = prices["QQQ"].dropna()
+            line_chart({"QQQ": q, "200D": q.rolling(200).mean()}, "Nasdaq 100 trend", "px", key="m1")
+
+    def top10():
+        if holdings is not None and not holdings.empty:
+            h = holdings.head(10)
+            fig = go.Figure(go.Bar(x=h["Weight"], y=h["issuer"].str.slice(0, 22), orientation="h",
+                                   marker_color=ui.AMBER, text=h["Weight"].map(lambda v: f"{v:.1f}"),
+                                   textposition="outside", textfont=dict(color=ui.WHITE, size=10)))
+            fig.update_layout(title=dict(text="TOP 10 S&P 500 WEIGHTS  [%]", font=dict(color=ui.AMBER, size=12)), height=280, margin=dict(l=8, r=30, t=30, b=8),
+                              yaxis=dict(autorange="reversed", side="left", gridcolor="#000"),
+                              xaxis=dict(showgrid=False, showticklabels=False))
+            st.plotly_chart(fig, width="stretch", key="m2", config={"displayModeBar": False})
+    chart_pair(qqq, top10)
 
 with tabs["Annual checks"]:
-    st.header("Annual and slow-moving checks")
+    st.markdown("## Annual and slow-moving checks")
     st.caption("Recorded by hand from 10-Ks and auction results. Shown as entered, not graded.")
     slow = manual[manual["metric"].astype(str).str.startswith(config.ANNUAL_PREFIXES)]
     st.dataframe(slow.assign(date=slow["date"].dt.date), hide_index=True, width="stretch")
@@ -321,11 +399,11 @@ with tabs["Annual checks"]:
         "- **Power capacity costs** (`pjm_*`, or `miso_*` for Minnesota).")
 
 with tabs["Manual data"]:
-    st.header("Manual data")
+    st.markdown("## Manual data")
     guide = pd.DataFrame([{
         "Metric key": s["key"], "Indicator": s["label"], "Where to get it": s.get("source", ""),
-        "Every (days)": s.get("cadence"),
-        "Latest": readings[s["key"]]["as_of"].date() if readings[s["key"]]["as_of"] is not None else "—",
+        "Every (days)": str(s.get("cadence")),
+        "Latest": f"{readings[s['key']]['as_of']:%d-%b-%y}" if readings[s["key"]]["as_of"] is not None else "—",
         "Stale": "yes" if readings[s["key"]].get("stale") else "",
     } for s in config.INDICATORS if s["kind"] == "manual"])
     with st.expander("What to enter, and where to find it", expanded=bool(stale)):
@@ -351,7 +429,7 @@ with tabs["Manual data"]:
     st.caption("On Render or Streamlit Cloud the disk resets on restart: download after editing, or commit the CSV.")
 
 with tabs["Method"]:
-    st.header("Method and thresholds")
+    st.markdown("## Method and thresholds")
     st.markdown(
         "The monitor follows the chain: hyperscalers spend beyond their cash (**funding**), the gap is borrowed "
         "(**credit markets**), part of it sits in private vehicles marked by model (**private credit**), the build "
