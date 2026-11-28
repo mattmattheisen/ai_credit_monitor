@@ -9,10 +9,10 @@ date,metric,value,source,note
 2026-10-31,b200_rental_usd_hr,6.64,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate; provider not stated by Finimize
 2026-10-31,open_weight_share_pct,72,"Finimize AI Bubble Dashboard (OpenRouter), Oct 2026 reading",Day approximate
 2026-10-31,aaii_bull_minus_bear,-4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
-2025-12-31,depr_life_yrs_MSFT,6,Company 10-K accounting policy,Certain server classes; confirm in latest 10-K
-2025-12-31,depr_life_yrs_GOOGL,6,Company 10-K accounting policy,Servers 4-6 yrs; upper end shown
-2025-12-31,depr_life_yrs_META,5.5,Company 10-K accounting policy,Most servers and network assets
-2025-12-31,depr_life_yrs_AMZN,5,Company 10-K accounting policy,Subset of servers shortened to 5
+2026-06-30,depr_life_yrs_MSFT,6,"Microsoft 10-K FY2026 (filed Jul 29 2026), Note on property and equipment",Servers and network equipment 2-6 yrs (upper end shown); unchanged since FY2023. Buildings 15->25 yrs from FY2027
+2025-12-31,depr_life_yrs_GOOGL,6,"Alphabet 10-K FY2025, Note 1 property and equipment",'Generally over a period of six years'; no change disclosed
+2025-12-31,depr_life_yrs_META,5.5,"Meta 10-K FY2025, Note 1 property and equipment",Most servers and network assets extended to 5.5 yrs from Jan 1 2025 (from 4-5); cut FY25 depreciation $2.9B
+2025-12-31,depr_life_yrs_AMZN,5,"Amazon 10-K FY2025, Note 1 property and equipment","Policy range 5-6 yrs; subset SHORTENED 6->5 from Jan 1 2025 (AI pace), +$1.4B FY25 D&A"
 2026-07-17,pjm_capacity_cost_bn,16.4,"PJM auction for delivery year starting Jun 2028, IIR News",Total capacity payments
 2026-07-17,pjm_capacity_cost_datacenter_bn,6.3,"PJM independent market monitor, IIR News",Portion attributed to data centers
 2026-10-15,oracle_cds_5y_bp,288,"Reuters, via FourWeekMBA (Nov 25 2026)",Then a record
