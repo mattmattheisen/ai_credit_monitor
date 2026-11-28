@@ -31,6 +31,7 @@ FRED = {"ig_oas": "BAMLC0A0CM", "hy_oas": "BAMLH0A0HYM2", "ig_yield": "BAMLC0A0C
 TICKERS = ["SPY", "QQQ", "RSP", "ORCL", "MSFT", "BIZD", "OWL"]
 H6, H12 = 126, 252
 N_SHIFTS = 1000
+SKIP_FRED = True  # FRED blocks GitHub runners; ICE history on FRED is now 3 years
 RNG = np.random.default_rng(7)
 
 
@@ -231,16 +232,21 @@ def evaluate(key, x, direction, amber, red, spy, loss12, loss6, ret12, bears):
     res["red_episodes"] = ep_rows
     judged = [e for e in ep_rows if e["loss_next_12m"] is not None]
     res["red_episodes_followed_by_20pct"] = f"{sum(e['loss_next_12m'] >= 20 for e in judged)} of {len(judged)}"
-    # Lead/lag vs each bear market inside the sample
+    # Lead/lag by episode ONSET: the first Stress episode that begins between one year
+    # before the peak and the trough. An episode that began earlier and was still running
+    # is reported separately, with its own onset date and forward loss.
     bl = []
     for pk, tr, depth in bears:
         if pk < x.index[0]:
             continue
-        win = st[(st.index >= pk - pd.Timedelta(days=365)) & (st.index <= tr)]
-        first = win[win == "red"].index.min() if (win == "red").any() else None
+        lo = pk - pd.Timedelta(days=365)
+        onset = next((e for e in ep_rows if lo <= pd.Timestamp(e["start"]) <= tr), None)
+        carry = next((e for e in ep_rows if pd.Timestamp(e["start"]) < lo <= pd.Timestamp(e["end"])), None)
         bl.append(dict(peak=str(pk.date()), trough=str(tr.date()), depth=round(depth, 1),
-                       first_red=None if first is None else str(first.date()),
-                       days_vs_peak=None if first is None else int((first - pk).days)))
+                       onset=None if onset is None else onset["start"],
+                       days_vs_peak=None if onset is None else int((pd.Timestamp(onset["start"]) - pk).days),
+                       loss_from_onset_12m=None if onset is None else onset["loss_next_12m"],
+                       carried_in=None if carry is None else carry["start"]))
     res["bear_markets"] = bl
     # Threshold sensitivity: lift of 'red' at a grid of percentile cutoffs
     grid = []
@@ -252,6 +258,42 @@ def evaluate(key, x, direction, amber, red, spy, loss12, loss6, ret12, bears):
                          lift_12m=None if np.isnan(lv) else round(float(lv), 2)))
     res["threshold_grid"] = grid
     return res
+
+
+def common_sample(X, loss12):
+    """QQQ rule vs the free SPY rules on identical dates, plus incremental information."""
+    q = state(X["qqq_vs_200d"], "low_bad", -0, -8)
+    b = state(X["base_spy_below_200d"], "low_bad", 0, -5)
+    o = state(X["base_spy_off_high"], "high_bad", 5, 10)
+    ev = (loss12 >= 20).astype(float).where(loss12.notna())
+    df = pd.DataFrame(dict(q=q, b=b, o=o, ev=ev)).dropna()
+    base = df["ev"].mean()
+    def row(name, mask):
+        n = int(mask.sum())
+        p = df.loc[mask, "ev"].mean() if n else np.nan
+        return dict(rule=name, pct_days=round(100 * mask.mean(), 1),
+                    p_loss20_12m=None if np.isnan(p) else round(100 * p, 1),
+                    lift=None if np.isnan(p) else round(p / base, 2))
+        
+    qr, br, orr = df["q"] == "red", df["b"] == "red", df["o"] == "red"
+    rows = [row("Nasdaq vs 200d at Stress", qr), row("SPY below 200d at Stress", br),
+            row("SPY off high at Stress", orr),
+            row("Nasdaq Stress, SPY 200d NOT at Stress", qr & ~br),
+            row("SPY 200d Stress, Nasdaq NOT at Stress", br & ~qr),
+            row("Nasdaq Stress, neither SPY rule at Stress", qr & ~br & ~orr)]
+    return dict(start=str(df.index[0].date()), end=str(df.index[-1].date()),
+                base_p_loss20_12m=round(100 * base, 1), rows=rows)
+
+
+def common_sample_md(meta):
+    c = meta.get("common_sample")
+    if not c:
+        return []
+    L = ["", f"## Same-date comparison: Nasdaq rule vs. free SPY rules ({c['start'][:4]} onward)", "",
+         f"All rows use identical dates. Base rate of Event A on these dates: {c['base_p_loss20_12m']}%.", "",
+         "| Rule | Days | P(A) | Lift |", "|---|---|---|---|"]
+    L += [f"| {r['rule']} | {r['pct_days']}% | {r['p_loss20_12m']} | {r['lift']} |" for r in c["rows"]]
+    return L
 
 
 # ---------------------------------------------------------------- report
@@ -277,16 +319,27 @@ def to_markdown(results, meta) -> str:
         s = r["states"]
         L.append(f"| {r['key']} | {s['green']['p_loss10_6m']} | {s['amber']['p_loss10_6m']} | "
                  f"{s['red']['p_loss10_6m']} | {r['base_p_loss10_6m']} |")
-    L += ["", "## First Stress reading vs. each bear market peak (negative days = before the peak; -365d means already at Stress a year before)", "",
+    L += ["", "## Stress onsets vs. each bear market peak", "",
+          "Onset = start of the first Stress episode beginning between 1 year before the peak and the trough. "
+          "Negative days = before the peak. In brackets: SPY's worst decline over the 12 months after that onset. "
+          "'none' = no new Stress episode in that window.", "",
           "| Indicator | " + " | ".join(f"{b['peak'][:7]} (-{b['depth']:.0f}%)" for b in meta["bears"]) + " |",
           "|---|" + "---|" * len(meta["bears"])]
+    notes = []
     for r in results:
         m = {b["peak"]: b for b in r["bear_markets"]}
         cells = []
         for b in meta["bears"]:
             x = m.get(b["peak"])
-            cells.append("n/a" if x is None else ("none" if x["days_vs_peak"] is None else f"{x['days_vs_peak']:+d}d"))
+            if x is None:
+                cells.append("n/a"); continue
+            cells.append("none" if x["days_vs_peak"] is None else f"{x['days_vs_peak']:+d}d [{x['loss_from_onset_12m']}%]")
+            if x["carried_in"]:
+                notes.append(f"{r['key']}: an episode that began {x['carried_in']} was still at Stress one year before the {b['peak'][:7]} peak")
         L.append(f"| {r['key']} | " + " | ".join(cells) + " |")
+    if notes:
+        L += [""] + [f"- {n}" for n in notes]
+    L += common_sample_md(meta)
     L += ["", "## Threshold sensitivity (lift of Event A above each percentile cutoff)", ""]
     for r in results:
         L.append(f"- **{r['key']}** (current Stress = {r['red']}): " +
@@ -295,13 +348,13 @@ def to_markdown(results, meta) -> str:
     for r in results:
         L.append(f"- **{r['key']}**: " + "; ".join(
             f"{e['start']}→{e['end']} (next-12m loss {e['loss_next_12m']}%)" for e in r["red_episodes"]))
-    L += ["", "Not testable (no long history): " + ", ".join(meta["untestable"])]
+    L += ["", "Not testable: " + ", ".join(meta["untestable"]), "", meta.get("fred_note", "")]
     return "\n".join(L) + "\n"
 
 
 def main():
     fred = {}
-    for k, sid in FRED.items():
+    for k, sid in ({} if SKIP_FRED else FRED).items():
         try:
             fred[k] = fetch_fred(sid)
             print(k, fred[k].index[0].date(), "->", fred[k].index[-1].date(), len(fred[k]))
@@ -330,10 +383,14 @@ def main():
         if r:
             results.append(r)
     tested = {r["key"] for r in results}
+    common = common_sample(X, loss12)
     meta = dict(run=str(pd.Timestamp.utcnow().date()), spy_start=str(spy.index[0].date()),
                 bears=[dict(peak=str(p.date()), trough=str(t.date()), depth=d) for p, t, d in bears],
                 untestable=[s["key"] for s in config.INDICATORS
                             if s["key"] not in tested and s.get("amber") is not None],
+                common_sample=common,
+                fred_note="Credit spreads not tested: FRED does not respond to GitHub Actions servers, and "
+                          "since April 2026 FRED carries only 3 years of ICE BofA history.",
                 fred_log=FRED_LOG,
                 fred_ranges={k: [str(v.index[0].date()), str(v.index[-1].date()), len(v)] for k, v in fred.items()})
     (HERE / "results.json").write_text(json.dumps(dict(meta=meta, results=results), indent=1, default=str))
