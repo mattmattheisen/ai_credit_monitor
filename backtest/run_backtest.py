@@ -35,10 +35,29 @@ RNG = np.random.default_rng(7)
 
 
 # ---------------------------------------------------------------- data
+FRED_LOG: list[str] = []
+
+
 def fetch_fred(sid: str) -> pd.Series:
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
-    r = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
-    r.raise_for_status()
+    urls = [f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=1996-12-31",
+            f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"]
+    hdrs = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+            "Accept": "text/csv,*/*"}
+    last = None
+    for url in urls:
+        for _ in range(3):
+            try:
+                r = requests.get(url, timeout=90, headers=hdrs)
+                FRED_LOG.append(f"{sid} {r.status_code} {len(r.text)}B {r.text[:80]!r}")
+                if r.ok and r.text.lower().startswith(("observation_date", "date")):
+                    break
+            except Exception as e:  # noqa: BLE001
+                FRED_LOG.append(f"{sid} error {e!r}"); last = e
+        else:
+            continue
+        break
+    else:
+        raise RuntimeError(f"FRED {sid} failed: {last}")
     df = pd.read_csv(io.StringIO(r.text))
     df.columns = ["date", "value"]
     df["date"] = pd.to_datetime(df["date"])
@@ -287,7 +306,7 @@ def main():
             fred[k] = fetch_fred(sid)
             print(k, fred[k].index[0].date(), "->", fred[k].index[-1].date(), len(fred[k]))
         except Exception as e:  # noqa: BLE001
-            print("FRED failed", sid, e)
+            print("FRED failed", sid, e); FRED_LOG.append(f"{sid} FAILED {e!r}")
     px = fetch_prices()
     for t in px:
         print(t, px[t].dropna().index[0].date(), len(px[t].dropna()))
@@ -314,7 +333,9 @@ def main():
     meta = dict(run=str(pd.Timestamp.utcnow().date()), spy_start=str(spy.index[0].date()),
                 bears=[dict(peak=str(p.date()), trough=str(t.date()), depth=d) for p, t, d in bears],
                 untestable=[s["key"] for s in config.INDICATORS
-                            if s["key"] not in tested and s.get("amber") is not None])
+                            if s["key"] not in tested and s.get("amber") is not None],
+                fred_log=FRED_LOG,
+                fred_ranges={k: [str(v.index[0].date()), str(v.index[-1].date()), len(v)] for k, v in fred.items()})
     (HERE / "results.json").write_text(json.dumps(dict(meta=meta, results=results), indent=1, default=str))
     (HERE / "results.md").write_text(to_markdown(results, meta))
     print(to_markdown(results, meta))
