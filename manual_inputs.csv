@@ -1,0 +1,32 @@
+date,metric,value,source,note
+2025-11-25,oracle_cds_5y_bp,125,"Bloomberg / ICE Data Services, Nov 26 2025",5-year CDS
+2026-03-27,oracle_cds_5y_bp,198.18,"Bloomberg / ICE Data Services, Mar 27 2026",Record close at the time
+2026-07-20,oracle_cds_5y_bp,203,"ICE Data Services via Thairath, Jul 21 2026",
+2026-10-31,oracle_cds_5y_bp,296,"Finimize AI Bubble Dashboard, Oct 2026 reading","Day approximate; Finimize shows month only"
+2026-10-31,coreweave_bond_yield_pct,14.8,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2025-12-09,h100_rental_usd_hr,2.00,"Silicon Data SDH100RT, Jan 2026 blog",Neo-cloud H100 rental index
+2026-10-24,h100_rental_usd_hr,2.88,"Silicon Data SDH100RT index page, via FourWeekMBA",Neo-cloud H100 rental index
+2026-10-31,b200_rental_usd_hr,6.64,"Finimize AI Bubble Dashboard, Oct 2026 reading","Day approximate; provider not stated by Finimize"
+2026-10-31,memory_price_mom_pct,16,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,tsmc_rev_yoy_pct,60,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,asml_euv_12m,63,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,chips_vs_power_gap,-47.8,"Finimize AI Bubble Dashboard, Oct 2026 reading",Finimize's own measure; units not stated
+2026-10-31,electricity_2028_usd_mwh,60.1,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,forecast_capex_12m_bn,1090,"Finimize AI Bubble Dashboard, Oct 2026 reading",Consensus-based; replace with guidance sum
+2026-10-31,cloud_rev_growth_qoq_pct,15,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,anthropic_rev_growth_qoq_pct,47,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,anthropic_rev_per_compute,1.72,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,open_weight_share_pct,72,"Finimize AI Bubble Dashboard (OpenRouter), Oct 2026 reading",Day approximate
+2026-10-31,ai_spend_per_employee_usd,10199,"Finimize AI Bubble Dashboard, Oct 2026 reading",Top 1% of firms
+2026-10-31,ai_share_business_spend_pct,5.4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,llm_token_expenditure_idx,0.89,"Finimize AI Bubble Dashboard (Silicon Data), Oct 2026 reading",Day approximate
+2026-10-31,cape,40.7,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,margin_debt_yoy_pct,33,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,aaii_bull_minus_bear,-4,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2026-10-31,sox_fwd_pe,16.5,"Finimize AI Bubble Dashboard, Oct 2026 reading",Day approximate
+2025-12-31,depr_life_yrs_MSFT,6,"Company 10-K accounting policy","Certain server classes; confirm in latest 10-K"
+2025-12-31,depr_life_yrs_GOOGL,6,"Company 10-K accounting policy","Servers 4-6 yrs; upper end shown"
+2025-12-31,depr_life_yrs_META,5.5,"Company 10-K accounting policy",Most servers and network assets
+2025-12-31,depr_life_yrs_AMZN,5,"Company 10-K accounting policy",Subset of servers shortened to 5
+2026-07-17,pjm_capacity_cost_bn,16.4,"PJM auction for delivery year starting Jun 2028, IIR News",Total capacity payments
+2026-07-17,pjm_capacity_cost_datacenter_bn,6.3,"PJM independent market monitor, IIR News",Portion attributed to data centers
