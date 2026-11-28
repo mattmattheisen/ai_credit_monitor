@@ -1,43 +1,36 @@
 {
  "meta": {
   "run": "2026-11-28",
-  "spy_start": "1997-01-01",
+  "spy_start": "1993-01-29",
   "bears": [
    {
-    "peak": "1997-02-03",
-    "trough": "1998-05-07",
-    "depth": 33.39543803883149
+    "peak": "2000-03-24",
+    "trough": "2002-10-09",
+    "depth": 47.51583267389461
    },
    {
-    "peak": "1999-03-16",
-    "trough": "2001-01-26",
-    "depth": 42.41908867378829
+    "peak": "2007-10-09",
+    "trough": "2009-03-09",
+    "depth": 55.18944108505601
    },
    {
-    "peak": "2005-02-18",
-    "trough": "2006-06-08",
-    "depth": 23.413058001309295
+    "peak": "2020-02-19",
+    "trough": "2020-03-23",
+    "depth": 33.71725225085363
    },
    {
-    "peak": "2009-11-25",
-    "trough": "2011-08-30",
-    "depth": 43.09973615034159
-   },
-   {
-    "peak": "2014-10-14",
-    "trough": "2016-11-15",
-    "depth": 52.700174605340614
-   },
-   {
-    "peak": "2022-10-31",
-    "trough": "2026-11-27",
-    "depth": 45.91122252088249
+    "peak": "2022-01-03",
+    "trough": "2022-10-12",
+    "depth": 24.496399131789527
    }
   ],
   "untestable": [
    "capex_to_ocf",
    "oracle_cds_5y_bp",
    "coreweave_bond_yield_pct",
+   "ig_oas_widening",
+   "hy_oas_widening",
+   "ig_effective_yield",
    "bizd_price_to_nav",
    "h100_rental_usd_hr",
    "b200_rental_usd_hr",
@@ -57,741 +50,433 @@
  },
  "results": [
   {
-   "key": "ig_oas_widening",
-   "start": "1997-01-01",
-   "years": 31.0,
-   "amber": 25,
-   "red": 50,
-   "direction": "high_bad",
-   "states": {
-    "green": {
-     "pct_days": 86.2,
-     "p_loss20_12m": 15.6,
-     "p_loss10_6m": 34.4,
-     "median_ret_12m": 8.8
-    },
-    "amber": {
-     "pct_days": 7.0,
-     "p_loss20_12m": 28.8,
-     "p_loss10_6m": 34.9,
-     "median_ret_12m": 4.7
-    },
-    "red": {
-     "pct_days": 6.8,
-     "p_loss20_12m": 28.1,
-     "p_loss10_6m": 30.9,
-     "median_ret_12m": 5.3
-    }
-   },
-   "base_p_loss20_12m": 17.4,
-   "base_p_loss10_6m": 34.2,
-   "red_lift_12m": 1.61,
-   "red_lift_pvalue": 0.176,
-   "red_episodes": [
-    {
-     "start": "1997-08-01",
-     "end": "1999-03-02",
-     "loss_next_12m": 22.6
-    },
-    {
-     "start": "2004-07-30",
-     "end": "2005-03-07",
-     "loss_next_12m": 0.4
-    }
-   ],
-   "red_episodes_followed_by_20pct": "1 of 2",
-   "bear_markets": [
-    {
-     "peak": "1997-02-03",
-     "trough": "1998-05-07",
-     "depth": 33.4,
-     "first_red": "1997-08-01",
-     "days_vs_peak": 179
-    },
-    {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": "1998-03-16",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2004-07-30",
-     "days_vs_peak": -203
-    },
-    {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": null,
-     "days_vs_peak": null
-    }
-   ],
-   "threshold_grid": [
-    {
-     "pctile": 50,
-     "cutoff": 0.0,
-     "lift_12m": 1.0
-    },
-    {
-     "pctile": 60,
-     "cutoff": 0.0,
-     "lift_12m": 1.0
-    },
-    {
-     "pctile": 70,
-     "cutoff": 3.26,
-     "lift_12m": 1.12
-    },
-    {
-     "pctile": 80,
-     "cutoff": 12.21,
-     "lift_12m": 1.34
-    },
-    {
-     "pctile": 90,
-     "cutoff": 34.11,
-     "lift_12m": 1.85
-    },
-    {
-     "pctile": 95,
-     "cutoff": 59.7,
-     "lift_12m": 1.37
-    }
-   ]
-  },
-  {
-   "key": "hy_oas_widening",
-   "start": "1997-01-01",
-   "years": 31.0,
-   "amber": 75,
-   "red": 150,
-   "direction": "high_bad",
-   "states": {
-    "green": {
-     "pct_days": 64.3,
-     "p_loss20_12m": 18.5,
-     "p_loss10_6m": 35.3,
-     "median_ret_12m": 7.6
-    },
-    "amber": {
-     "pct_days": 28.5,
-     "p_loss20_12m": 18.9,
-     "p_loss10_6m": 35.0,
-     "median_ret_12m": 6.6
-    },
-    "red": {
-     "pct_days": 7.1,
-     "p_loss20_12m": 2.5,
-     "p_loss10_6m": 20.7,
-     "median_ret_12m": 19.8
-    }
-   },
-   "base_p_loss20_12m": 17.4,
-   "base_p_loss10_6m": 34.2,
-   "red_lift_12m": 0.14,
-   "red_lift_pvalue": 0.824,
-   "red_episodes": [
-    {
-     "start": "2006-11-30",
-     "end": "2007-08-17",
-     "loss_next_12m": 9.7
-    },
-    {
-     "start": "2009-12-28",
-     "end": "2009-12-29",
-     "loss_next_12m": 27.8
-    },
-    {
-     "start": "2010-03-19",
-     "end": "2010-05-05",
-     "loss_next_12m": 25.5
-    },
-    {
-     "start": "2010-10-15",
-     "end": "2010-10-26",
-     "loss_next_12m": 19.0
-    },
-    {
-     "start": "2018-03-08",
-     "end": "2019-02-22",
-     "loss_next_12m": 1.9
-    },
-    {
-     "start": "2020-03-24",
-     "end": "2020-07-15",
-     "loss_next_12m": 12.9
-    },
-    {
-     "start": "2020-10-20",
-     "end": "2020-10-30",
-     "loss_next_12m": 5.6
-    },
-    {
-     "start": "2024-01-12",
-     "end": "2024-03-18",
-     "loss_next_12m": 9.5
-    },
-    {
-     "start": "2024-07-01",
-     "end": "2024-07-22",
-     "loss_next_12m": 8.3
-    }
-   ],
-   "red_episodes_followed_by_20pct": "2 of 9",
-   "bear_markets": [
-    {
-     "peak": "1997-02-03",
-     "trough": "1998-05-07",
-     "depth": 33.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2009-12-28",
-     "days_vs_peak": 33
-    },
-    {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2024-01-12",
-     "days_vs_peak": 438
-    }
-   ],
-   "threshold_grid": [
-    {
-     "pctile": 50,
-     "cutoff": 54.19,
-     "lift_12m": 0.86
-    },
-    {
-     "pctile": 60,
-     "cutoff": 67.94,
-     "lift_12m": 0.87
-    },
-    {
-     "pctile": 70,
-     "cutoff": 86.12,
-     "lift_12m": 0.86
-    },
-    {
-     "pctile": 80,
-     "cutoff": 106.4,
-     "lift_12m": 0.78
-    },
-    {
-     "pctile": 90,
-     "cutoff": 138.42,
-     "lift_12m": 0.43
-    },
-    {
-     "pctile": 95,
-     "cutoff": 163.36,
-     "lift_12m": 0.09
-    }
-   ]
-  },
-  {
-   "key": "ig_effective_yield",
-   "start": "1997-01-01",
-   "years": 31.0,
-   "amber": 5.5,
-   "red": 6.5,
-   "direction": "high_bad",
-   "states": {
-    "green": {
-     "pct_days": 10.4,
-     "p_loss20_12m": 55.6,
-     "p_loss10_6m": 55.1,
-     "median_ret_12m": -13.0
-    },
-    "amber": {
-     "pct_days": 34.1,
-     "p_loss20_12m": 19.3,
-     "p_loss10_6m": 40.1,
-     "median_ret_12m": 6.1
-    },
-    "red": {
-     "pct_days": 55.5,
-     "p_loss20_12m": 8.5,
-     "p_loss10_6m": 26.3,
-     "median_ret_12m": 11.0
-    }
-   },
-   "base_p_loss20_12m": 17.4,
-   "base_p_loss10_6m": 34.2,
-   "red_lift_12m": 0.49,
-   "red_lift_pvalue": 0.745,
-   "red_episodes": [
-    {
-     "start": "2005-12-22",
-     "end": "2010-04-08",
-     "loss_next_12m": 20.1
-    },
-    {
-     "start": "2010-10-28",
-     "end": "2014-08-11",
-     "loss_next_12m": 17.6
-    },
-    {
-     "start": "2017-03-20",
-     "end": "2017-06-13",
-     "loss_next_12m": 2.9
-    },
-    {
-     "start": "2017-10-30",
-     "end": "2026-11-27",
-     "loss_next_12m": 7.1
-    }
-   ],
-   "red_episodes_followed_by_20pct": "1 of 4",
-   "bear_markets": [
-    {
-     "peak": "1997-02-03",
-     "trough": "1998-05-07",
-     "depth": 33.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2005-12-22",
-     "days_vs_peak": 307
-    },
-    {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2008-11-25",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2013-10-14",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2021-11-01",
-     "days_vs_peak": -364
-    }
-   ],
-   "threshold_grid": [
-    {
-     "pctile": 50,
-     "cutoff": 6.59,
-     "lift_12m": 0.48
-    },
-    {
-     "pctile": 60,
-     "cutoff": 6.7,
-     "lift_12m": 0.46
-    },
-    {
-     "pctile": 70,
-     "cutoff": 6.8,
-     "lift_12m": 0.57
-    },
-    {
-     "pctile": 80,
-     "cutoff": 6.89,
-     "lift_12m": 0.89
-    },
-    {
-     "pctile": 90,
-     "cutoff": 7.49,
-     "lift_12m": 1.61
-    },
-    {
-     "pctile": 95,
-     "cutoff": 7.63,
-     "lift_12m": 1.68
-    }
-   ]
-  },
-  {
    "key": "orcl_vs_msft_dd",
-   "start": "1997-01-01",
-   "years": 31.0,
+   "start": "1993-01-29",
+   "years": 33.8,
    "amber": 15,
    "red": 30,
    "direction": "high_bad",
    "states": {
     "green": {
-     "pct_days": 57.5,
-     "p_loss20_12m": 23.9,
-     "p_loss10_6m": 35.8,
-     "median_ret_12m": 3.4
+     "pct_days": 42.2,
+     "p_loss20_12m": 13.4,
+     "p_loss10_6m": 18.7,
+     "median_ret_12m": 10.7
     },
     "amber": {
-     "pct_days": 30.1,
-     "p_loss20_12m": 7.9,
-     "p_loss10_6m": 33.9,
-     "median_ret_12m": 12.1
+     "pct_days": 35.8,
+     "p_loss20_12m": 10.2,
+     "p_loss10_6m": 18.4,
+     "median_ret_12m": 15.9
     },
     "red": {
-     "pct_days": 12.4,
-     "p_loss20_12m": 9.4,
-     "p_loss10_6m": 27.1,
-     "median_ret_12m": 12.7
+     "pct_days": 22.0,
+     "p_loss20_12m": 22.5,
+     "p_loss10_6m": 36.6,
+     "median_ret_12m": 16.9
     }
    },
-   "base_p_loss20_12m": 17.4,
-   "base_p_loss10_6m": 34.2,
-   "red_lift_12m": 0.54,
-   "red_lift_pvalue": 0.745,
+   "base_p_loss20_12m": 14.1,
+   "base_p_loss10_6m": 22.3,
+   "red_lift_12m": 1.6,
+   "red_lift_pvalue": 0.111,
    "red_episodes": [
     {
-     "start": "2002-08-12",
-     "end": "2002-08-22",
-     "loss_next_12m": 12.9
+     "start": "1994-04-20",
+     "end": "1994-04-20",
+     "loss_next_12m": 0.0
     },
     {
-     "start": "2003-12-09",
-     "end": "2004-02-26",
-     "loss_next_12m": 0.7
+     "start": "1994-12-06",
+     "end": "1994-12-16",
+     "loss_next_12m": 1.7
     },
     {
-     "start": "2007-09-14",
-     "end": "2008-08-27",
-     "loss_next_12m": 5.4
+     "start": "1995-04-25",
+     "end": "1995-07-17",
+     "loss_next_12m": -0.1
     },
     {
-     "start": "2011-03-30",
-     "end": "2011-08-18",
-     "loss_next_12m": 19.5
+     "start": "1996-12-19",
+     "end": "1998-12-07",
+     "loss_next_12m": 1.4
     },
     {
-     "start": "2015-10-01",
-     "end": "2016-02-15",
-     "loss_next_12m": 32.7
+     "start": "1999-03-17",
+     "end": "1999-06-15",
+     "loss_next_12m": 3.3
     },
     {
-     "start": "2017-02-23",
-     "end": "2018-05-30",
-     "loss_next_12m": 1.9
+     "start": "2000-10-30",
+     "end": "2002-12-18",
+     "loss_next_12m": 29.9
     },
     {
-     "start": "2018-10-03",
-     "end": "2018-10-10",
-     "loss_next_12m": 10.1
+     "start": "2004-07-16",
+     "end": "2004-09-09",
+     "loss_next_12m": 3.5
     },
     {
-     "start": "2021-12-24",
-     "end": "2023-02-23",
-     "loss_next_12m": 4.5
+     "start": "2011-12-21",
+     "end": "2012-06-22",
+     "loss_next_12m": -0.5
     },
     {
-     "start": "2023-10-24",
-     "end": "2023-11-20",
-     "loss_next_12m": 13.6
+     "start": "2013-06-21",
+     "end": "2013-08-23",
+     "loss_next_12m": 1.3
     },
     {
-     "start": "2025-12-17",
-     "end": "2026-01-20",
-     "loss_next_12m": null
+     "start": "2013-10-25",
+     "end": "2013-12-17",
+     "loss_next_12m": 0.6
     },
     {
-     "start": "2026-11-04",
+     "start": "2015-10-23",
+     "end": "2016-04-07",
+     "loss_next_12m": 11.4
+    },
+    {
+     "start": "2018-03-20",
+     "end": "2018-10-25",
+     "loss_next_12m": 12.2
+    },
+    {
+     "start": "2019-12-17",
+     "end": "2020-11-12",
+     "loss_next_12m": 29.5
+    },
+    {
+     "start": "2025-11-12",
      "end": "2026-11-27",
-     "loss_next_12m": null
+     "loss_next_12m": 7.0
     }
    ],
-   "red_episodes_followed_by_20pct": "1 of 9",
+   "red_episodes_followed_by_20pct": "2 of 14",
    "bear_markets": [
     {
-     "peak": "1997-02-03",
-     "trough": "1998-05-07",
-     "depth": 33.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": null,
-     "days_vs_peak": null
-    },
-    {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2004-02-19",
+     "peak": "2000-03-24",
+     "trough": "2002-10-09",
+     "depth": 47.5,
+     "first_red": "1999-03-25",
      "days_vs_peak": -365
     },
     {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2011-03-30",
-     "days_vs_peak": 490
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "depth": 55.2,
+     "first_red": null,
+     "days_vs_peak": null
     },
     {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2015-10-01",
-     "days_vs_peak": 352
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": "2019-12-17",
+     "days_vs_peak": -64
     },
     {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2021-12-24",
-     "days_vs_peak": -311
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": null,
+     "days_vs_peak": null
     }
    ],
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 11.98,
-     "lift_12m": 0.56
+     "op": "\u2265",
+     "cutoff": 17.54,
+     "lift_12m": 1.09
     },
     {
      "pctile": 60,
-     "cutoff": 15.88,
-     "lift_12m": 0.46
+     "op": "\u2265",
+     "cutoff": 20.6,
+     "lift_12m": 1.18
     },
     {
      "pctile": 70,
-     "cutoff": 19.79,
-     "lift_12m": 0.44
+     "op": "\u2265",
+     "cutoff": 24.67,
+     "lift_12m": 1.28
     },
     {
      "pctile": 80,
-     "cutoff": 24.73,
-     "lift_12m": 0.52
+     "op": "\u2265",
+     "cutoff": 31.57,
+     "lift_12m": 1.65
     },
     {
      "pctile": 90,
-     "cutoff": 31.42,
-     "lift_12m": 0.45
+     "op": "\u2265",
+     "cutoff": 40.32,
+     "lift_12m": 2.61
     },
     {
      "pctile": 95,
-     "cutoff": 35.76,
-     "lift_12m": 0.07
+     "op": "\u2265",
+     "cutoff": 52.27,
+     "lift_12m": 3.9
     }
    ]
   },
   {
    "key": "bizd_dd",
-   "start": "2012-06-04",
-   "years": 15.0,
+   "start": "2013-02-12",
+   "years": 13.8,
    "amber": 8,
    "red": 15,
    "direction": "high_bad",
    "states": {
     "green": {
-     "pct_days": 44.9,
-     "p_loss20_12m": 18.0,
-     "p_loss10_6m": 35.5,
-     "median_ret_12m": 5.3
+     "pct_days": 70.6,
+     "p_loss20_12m": 12.2,
+     "p_loss10_6m": 24.3,
+     "median_ret_12m": 15.3
     },
     "amber": {
-     "pct_days": 26.6,
-     "p_loss20_12m": 17.7,
-     "p_loss10_6m": 37.5,
-     "median_ret_12m": 5.1
+     "pct_days": 18.8,
+     "p_loss20_12m": 1.1,
+     "p_loss10_6m": 13.7,
+     "median_ret_12m": 14.4
     },
     "red": {
-     "pct_days": 28.5,
-     "p_loss20_12m": 8.5,
-     "p_loss10_6m": 22.4,
-     "median_ret_12m": 18.2
+     "pct_days": 10.6,
+     "p_loss20_12m": 0.4,
+     "p_loss10_6m": 1.5,
+     "median_ret_12m": 34.1
     }
    },
-   "base_p_loss20_12m": 15.3,
-   "base_p_loss10_6m": 32.5,
-   "red_lift_12m": 0.55,
-   "red_lift_pvalue": 0.804,
+   "base_p_loss20_12m": 9.3,
+   "base_p_loss10_6m": 20.1,
+   "red_lift_12m": 0.04,
+   "red_lift_pvalue": 0.721,
    "red_episodes": [
     {
-     "start": "2015-05-05",
-     "end": "2015-05-15",
-     "loss_next_12m": 37.5
+     "start": "2015-09-29",
+     "end": "2015-09-29",
+     "loss_next_12m": 2.2
     },
     {
-     "start": "2015-07-15",
-     "end": "2015-07-28",
-     "loss_next_12m": 35.0
+     "start": "2016-01-13",
+     "end": "2016-02-25",
+     "loss_next_12m": 3.2
     },
     {
-     "start": "2015-10-08",
-     "end": "2016-06-28",
-     "loss_next_12m": 34.2
+     "start": "2018-12-20",
+     "end": "2018-12-31",
+     "loss_next_12m": 4.6
     },
     {
-     "start": "2016-09-07",
-     "end": "2016-09-07",
-     "loss_next_12m": 16.9
+     "start": "2020-03-09",
+     "end": "2020-11-18",
+     "loss_next_12m": 18.2
     },
     {
-     "start": "2017-11-29",
-     "end": "2018-05-23",
-     "loss_next_12m": 5.2
+     "start": "2022-06-13",
+     "end": "2022-06-30",
+     "loss_next_12m": 4.1
     },
     {
-     "start": "2018-09-03",
-     "end": "2021-01-06",
-     "loss_next_12m": 0.5
+     "start": "2022-09-22",
+     "end": "2022-12-19",
+     "loss_next_12m": 4.7
     },
     {
-     "start": "2021-03-23",
-     "end": "2021-03-23",
-     "loss_next_12m": 11.2
+     "start": "2023-03-13",
+     "end": "2023-03-13",
+     "loss_next_12m": -1.0
     },
     {
-     "start": "2021-11-17",
-     "end": "2022-12-08",
-     "loss_next_12m": 5.7
+     "start": "2025-04-07",
+     "end": "2025-04-21",
+     "loss_next_12m": 1.6
     },
     {
-     "start": "2023-02-09",
-     "end": "2023-02-13",
-     "loss_next_12m": 8.3
+     "start": "2025-10-09",
+     "end": "2025-11-20",
+     "loss_next_12m": 5.3
     },
     {
-     "start": "2023-05-25",
-     "end": "2023-06-20",
-     "loss_next_12m": 7.4
-    },
-    {
-     "start": "2023-08-28",
-     "end": "2023-09-12",
-     "loss_next_12m": 12.7
-    },
-    {
-     "start": "2026-05-05",
-     "end": "2026-11-27",
+     "start": "2026-02-03",
+     "end": "2026-07-27",
      "loss_next_12m": null
     }
    ],
-   "red_episodes_followed_by_20pct": "3 of 11",
+   "red_episodes_followed_by_20pct": "0 of 9",
    "bear_markets": [
     {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2015-05-05",
-     "days_vs_peak": 203
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": "2020-03-09",
+     "days_vs_peak": 19
     },
     {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2021-11-17",
-     "days_vs_peak": -348
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": "2022-06-13",
+     "days_vs_peak": 161
     }
    ],
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 9.11,
-     "lift_12m": 0.83
-    },
-    {
-     "pctile": 60,
-     "cutoff": 11.7,
-     "lift_12m": 0.68
-    },
-    {
-     "pctile": 70,
-     "cutoff": 14.6,
-     "lift_12m": 0.59
-    },
-    {
-     "pctile": 80,
-     "cutoff": 18.17,
-     "lift_12m": 0.37
-    },
-    {
-     "pctile": 90,
-     "cutoff": 22.37,
+     "op": "\u2265",
+     "cutoff": 4.38,
      "lift_12m": 0.09
     },
     {
+     "pctile": 60,
+     "op": "\u2265",
+     "cutoff": 6.17,
+     "lift_12m": 0.08
+    },
+    {
+     "pctile": 70,
+     "op": "\u2265",
+     "cutoff": 7.85,
+     "lift_12m": 0.09
+    },
+    {
+     "pctile": 80,
+     "op": "\u2265",
+     "cutoff": 10.36,
+     "lift_12m": 0.06
+    },
+    {
+     "pctile": 90,
+     "op": "\u2265",
+     "cutoff": 15.72,
+     "lift_12m": 0.04
+    },
+    {
      "pctile": 95,
-     "cutoff": 24.61,
+     "op": "\u2265",
+     "cutoff": 21.35,
      "lift_12m": 0.0
     }
    ]
   },
   {
    "key": "owl_dd",
-   "start": "2020-12-02",
-   "years": 6.2,
+   "start": "2020-12-14",
+   "years": 5.9,
    "amber": 20,
    "red": 40,
    "direction": "high_bad",
    "states": {
     "green": {
-     "pct_days": 100.0,
-     "p_loss20_12m": 15.5,
-     "p_loss10_6m": 34.7,
-     "median_ret_12m": 2.2
+     "pct_days": 48.3,
+     "p_loss20_12m": 7.1,
+     "p_loss10_6m": 20.7,
+     "median_ret_12m": 16.3
     },
     "amber": {
-     "pct_days": 0.0,
-     "p_loss20_12m": null,
-     "p_loss10_6m": null,
-     "median_ret_12m": null
+     "pct_days": 35.4,
+     "p_loss20_12m": 5.3,
+     "p_loss10_6m": 30.0,
+     "median_ret_12m": 16.9
+    },
+    "red": {
+     "pct_days": 16.3,
+     "p_loss20_12m": 0.0,
+     "p_loss10_6m": 0.0,
+     "median_ret_12m": 17.3
+    }
+   },
+   "base_p_loss20_12m": 6.0,
+   "base_p_loss10_6m": 21.5,
+   "red_lift_12m": 0.0,
+   "red_lift_pvalue": 1.0,
+   "red_episodes": [
+    {
+     "start": "2022-05-11",
+     "end": "2022-07-18",
+     "loss_next_12m": 8.4
+    },
+    {
+     "start": "2022-09-22",
+     "end": "2022-11-03",
+     "loss_next_12m": 4.7
+    },
+    {
+     "start": "2025-10-10",
+     "end": "2026-11-24",
+     "loss_next_12m": 2.7
+    }
+   ],
+   "red_episodes_followed_by_20pct": "0 of 3",
+   "bear_markets": [
+    {
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": "2022-05-11",
+     "days_vs_peak": 128
+    }
+   ],
+   "threshold_grid": [
+    {
+     "pctile": 50,
+     "op": "\u2265",
+     "cutoff": 20.97,
+     "lift_12m": 0.77
+    },
+    {
+     "pctile": 60,
+     "op": "\u2265",
+     "cutoff": 26.42,
+     "lift_12m": 0.62
+    },
+    {
+     "pctile": 70,
+     "op": "\u2265",
+     "cutoff": 30.4,
+     "lift_12m": 0.0
+    },
+    {
+     "pctile": 80,
+     "op": "\u2265",
+     "cutoff": 37.62,
+     "lift_12m": 0.0
+    },
+    {
+     "pctile": 90,
+     "op": "\u2265",
+     "cutoff": 44.63,
+     "lift_12m": 0.0
+    },
+    {
+     "pctile": 95,
+     "op": "\u2265",
+     "cutoff": 50.09,
+     "lift_12m": 0.0
+    }
+   ]
+  },
+  {
+   "key": "spy_vs_rsp_gap",
+   "start": "2004-04-30",
+   "years": 22.5,
+   "amber": 10,
+   "red": 20,
+   "direction": "high_bad",
+   "states": {
+    "green": {
+     "pct_days": 93.4,
+     "p_loss20_12m": 12.4,
+     "p_loss10_6m": 22.6,
+     "median_ret_12m": 14.0
+    },
+    "amber": {
+     "pct_days": 6.6,
+     "p_loss20_12m": 0.0,
+     "p_loss10_6m": 5.6,
+     "median_ret_12m": 26.5
     },
     "red": {
      "pct_days": 0.0,
@@ -800,17 +485,31 @@
      "median_ret_12m": null
     }
    },
-   "base_p_loss20_12m": 15.5,
-   "base_p_loss10_6m": 34.7,
+   "base_p_loss20_12m": 11.6,
+   "base_p_loss10_6m": 21.5,
    "red_lift_12m": null,
    "red_lift_pvalue": null,
    "red_episodes": [],
    "red_episodes_followed_by_20pct": "0 of 0",
    "bear_markets": [
     {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "depth": 55.2,
+     "first_red": null,
+     "days_vs_peak": null
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": null,
+     "days_vs_peak": null
+    },
+    {
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
      "first_red": null,
      "days_vs_peak": null
     }
@@ -818,834 +517,573 @@
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 5.07,
-     "lift_12m": 0.5
+     "op": "\u2265",
+     "cutoff": 0.67,
+     "lift_12m": 1.77
     },
     {
      "pctile": 60,
-     "cutoff": 6.58,
-     "lift_12m": 0.31
+     "op": "\u2265",
+     "cutoff": 1.99,
+     "lift_12m": 1.81
     },
     {
      "pctile": 70,
-     "cutoff": 8.61,
-     "lift_12m": 0.2
+     "op": "\u2265",
+     "cutoff": 3.01,
+     "lift_12m": 1.62
     },
     {
      "pctile": 80,
+     "op": "\u2265",
+     "cutoff": 4.45,
+     "lift_12m": 1.01
+    },
+    {
+     "pctile": 90,
+     "op": "\u2265",
+     "cutoff": 7.89,
+     "lift_12m": 0.05
+    },
+    {
+     "pctile": 95,
+     "op": "\u2265",
      "cutoff": 10.79,
-     "lift_12m": 0.1
-    },
-    {
-     "pctile": 90,
-     "cutoff": 12.98,
      "lift_12m": 0.0
-    },
-    {
-     "pctile": 95,
-     "cutoff": 14.38,
-     "lift_12m": 0.0
-    }
-   ]
-  },
-  {
-   "key": "spy_vs_rsp_gap",
-   "start": "2004-04-19",
-   "years": 23.4,
-   "amber": 10,
-   "red": 20,
-   "direction": "high_bad",
-   "states": {
-    "green": {
-     "pct_days": 60.2,
-     "p_loss20_12m": 14.0,
-     "p_loss10_6m": 32.6,
-     "median_ret_12m": 10.3
-    },
-    "amber": {
-     "pct_days": 11.0,
-     "p_loss20_12m": 15.1,
-     "p_loss10_6m": 28.6,
-     "median_ret_12m": 8.7
-    },
-    "red": {
-     "pct_days": 28.8,
-     "p_loss20_12m": 14.5,
-     "p_loss10_6m": 32.9,
-     "median_ret_12m": 5.0
-    }
-   },
-   "base_p_loss20_12m": 14.3,
-   "base_p_loss10_6m": 32.2,
-   "red_lift_12m": 1.01,
-   "red_lift_pvalue": 0.471,
-   "red_episodes": [
-    {
-     "start": "2004-04-19",
-     "end": "2005-06-21",
-     "loss_next_12m": 3.8
-    },
-    {
-     "start": "2007-03-23",
-     "end": "2007-08-06",
-     "loss_next_12m": 15.2
-    },
-    {
-     "start": "2008-06-03",
-     "end": "2009-05-14",
-     "loss_next_12m": 0.6
-    },
-    {
-     "start": "2009-11-20",
-     "end": "2009-12-18",
-     "loss_next_12m": 29.4
-    },
-    {
-     "start": "2010-02-22",
-     "end": "2010-09-08",
-     "loss_next_12m": 27.6
-    },
-    {
-     "start": "2012-10-05",
-     "end": "2012-10-09",
-     "loss_next_12m": 10.0
-    },
-    {
-     "start": "2013-01-14",
-     "end": "2013-06-24",
-     "loss_next_12m": 5.1
-    },
-    {
-     "start": "2014-09-26",
-     "end": "2014-10-29",
-     "loss_next_12m": 21.1
-    },
-    {
-     "start": "2015-01-06",
-     "end": "2015-05-13",
-     "loss_next_12m": 19.1
-    },
-    {
-     "start": "2017-04-12",
-     "end": "2017-07-14",
-     "loss_next_12m": 6.2
-    },
-    {
-     "start": "2017-10-16",
-     "end": "2017-10-23",
-     "loss_next_12m": 13.7
-    },
-    {
-     "start": "2019-02-04",
-     "end": "2020-12-25",
-     "loss_next_12m": -0.6
-    },
-    {
-     "start": "2021-12-22",
-     "end": "2023-06-16",
-     "loss_next_12m": 8.3
-    }
-   ],
-   "red_episodes_followed_by_20pct": "3 of 13",
-   "bear_markets": [
-    {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2004-04-19",
-     "days_vs_peak": -305
-    },
-    {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2008-11-25",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2014-09-26",
-     "days_vs_peak": -18
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2021-12-22",
-     "days_vs_peak": -313
-    }
-   ],
-   "threshold_grid": [
-    {
-     "pctile": 50,
-     "cutoff": 1.35,
-     "lift_12m": 1.09
-    },
-    {
-     "pctile": 60,
-     "cutoff": 9.9,
-     "lift_12m": 1.02
-    },
-    {
-     "pctile": 70,
-     "cutoff": 18.97,
-     "lift_12m": 1.05
-    },
-    {
-     "pctile": 80,
-     "cutoff": 28.4,
-     "lift_12m": 0.74
-    },
-    {
-     "pctile": 90,
-     "cutoff": 40.39,
-     "lift_12m": 0.13
-    },
-    {
-     "pctile": 95,
-     "cutoff": 49.88,
-     "lift_12m": 0.14
     }
    ]
   },
   {
    "key": "qqq_vs_200d",
-   "start": "1997-10-07",
-   "years": 30.2,
+   "start": "1999-12-21",
+   "years": 26.9,
    "amber": 0,
    "red": -8,
    "direction": "low_bad",
    "states": {
     "green": {
-     "pct_days": 54.9,
-     "p_loss20_12m": 22.0,
-     "p_loss10_6m": 37.9,
-     "median_ret_12m": 0.3
+     "pct_days": 73.9,
+     "p_loss20_12m": 11.2,
+     "p_loss10_6m": 18.3,
+     "median_ret_12m": 13.1
     },
     "amber": {
-     "pct_days": 31.8,
-     "p_loss20_12m": 8.4,
-     "p_loss10_6m": 30.8,
-     "median_ret_12m": 13.0
+     "pct_days": 13.2,
+     "p_loss20_12m": 21.1,
+     "p_loss10_6m": 34.1,
+     "median_ret_12m": 15.3
     },
     "red": {
-     "pct_days": 13.3,
-     "p_loss20_12m": 2.3,
-     "p_loss10_6m": 16.4,
-     "median_ret_12m": 28.9
+     "pct_days": 12.9,
+     "p_loss20_12m": 50.7,
+     "p_loss10_6m": 62.2,
+     "median_ret_12m": 1.7
     }
    },
-   "base_p_loss20_12m": 15.2,
-   "base_p_loss10_6m": 32.9,
-   "red_lift_12m": 0.15,
-   "red_lift_pvalue": 0.941,
+   "base_p_loss20_12m": 17.8,
+   "base_p_loss10_6m": 26.2,
+   "red_lift_12m": 2.85,
+   "red_lift_pvalue": 0.005,
    "red_episodes": [
     {
-     "start": "1997-11-06",
-     "end": "1997-12-12",
-     "loss_next_12m": 21.7
+     "start": "2000-05-23",
+     "end": "2000-05-23",
+     "loss_next_12m": 19.2
     },
     {
-     "start": "2000-08-31",
-     "end": "2000-09-04",
-     "loss_next_12m": 14.3
+     "start": "2000-10-02",
+     "end": "2001-11-21",
+     "loss_next_12m": 31.5
     },
     {
-     "start": "2000-11-07",
-     "end": "2000-12-19",
-     "loss_next_12m": 13.5
+     "start": "2002-02-04",
+     "end": "2002-12-31",
+     "loss_next_12m": 28.1
     },
     {
-     "start": "2001-10-22",
-     "end": "2001-12-12",
-     "loss_next_12m": 0.4
+     "start": "2004-08-06",
+     "end": "2004-08-16",
+     "loss_next_12m": -0.1
     },
     {
-     "start": "2002-10-11",
-     "end": "2002-10-11",
-     "loss_next_12m": -2.5
+     "start": "2006-06-13",
+     "end": "2006-08-14",
+     "loss_next_12m": -0.8
     },
     {
-     "start": "2002-12-24",
-     "end": "2004-07-01",
-     "loss_next_12m": 12.2
+     "start": "2008-01-22",
+     "end": "2008-04-15",
+     "loss_next_12m": 41.4
     },
     {
-     "start": "2007-03-15",
-     "end": "2007-06-14",
-     "loss_next_12m": 12.0
+     "start": "2008-09-09",
+     "end": "2009-04-08",
+     "loss_next_12m": 44.0
     },
     {
-     "start": "2007-12-25",
-     "end": "2008-07-09",
-     "loss_next_12m": 3.8
+     "start": "2011-08-08",
+     "end": "2011-10-03",
+     "loss_next_12m": 1.6
     },
     {
-     "start": "2008-09-30",
-     "end": "2008-10-01",
-     "loss_next_12m": 3.6
+     "start": "2016-02-05",
+     "end": "2016-02-12",
+     "loss_next_12m": 2.7
     },
     {
-     "start": "2009-06-11",
-     "end": "2009-06-15",
-     "loss_next_12m": 6.1
+     "start": "2018-12-17",
+     "end": "2019-01-04",
+     "loss_next_12m": 7.7
     },
     {
-     "start": "2009-10-23",
-     "end": "2009-12-18",
-     "loss_next_12m": 14.8
+     "start": "2020-03-12",
+     "end": "2020-04-01",
+     "loss_next_12m": 9.6
     },
     {
-     "start": "2016-07-21",
-     "end": "2016-10-04",
-     "loss_next_12m": 8.6
+     "start": "2022-02-23",
+     "end": "2023-01-09",
+     "loss_next_12m": 14.5
     },
     {
-     "start": "2017-02-14",
-     "end": "2017-02-21",
-     "loss_next_12m": -3.0
+     "start": "2025-04-03",
+     "end": "2025-04-22",
+     "loss_next_12m": 7.5
     },
     {
-     "start": "2017-08-25",
-     "end": "2017-10-18",
-     "loss_next_12m": 16.6
-    },
-    {
-     "start": "2018-01-29",
-     "end": "2018-05-22",
-     "loss_next_12m": 1.7
-    },
-    {
-     "start": "2019-01-25",
-     "end": "2019-01-28",
-     "loss_next_12m": -0.4
-    },
-    {
-     "start": "2019-10-29",
-     "end": "2020-09-04",
-     "loss_next_12m": 6.4
-    },
-    {
-     "start": "2021-08-23",
-     "end": "2022-03-16",
-     "loss_next_12m": 4.3
-    },
-    {
-     "start": "2022-10-18",
-     "end": "2022-10-18",
-     "loss_next_12m": 16.6
-    },
-    {
-     "start": "2026-05-22",
-     "end": "2026-05-22",
-     "loss_next_12m": null
-    },
-    {
-     "start": "2026-08-07",
-     "end": "2026-11-27",
+     "start": "2026-11-20",
+     "end": "2026-11-20",
      "loss_next_12m": null
     }
    ],
-   "red_episodes_followed_by_20pct": "1 of 19",
+   "red_episodes_followed_by_20pct": "4 of 13",
    "bear_markets": [
     {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": "2000-08-31",
-     "days_vs_peak": 534
+     "peak": "2000-03-24",
+     "trough": "2002-10-09",
+     "depth": 47.5,
+     "first_red": "2000-05-23",
+     "days_vs_peak": 60
     },
     {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2004-02-19",
-     "days_vs_peak": -365
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "depth": 55.2,
+     "first_red": "2008-01-22",
+     "days_vs_peak": 105
     },
     {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2009-06-11",
-     "days_vs_peak": -167
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": "2020-03-12",
+     "days_vs_peak": 22
     },
     {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2016-07-21",
-     "days_vs_peak": 646
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2021-11-01",
-     "days_vs_peak": -364
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": "2022-02-23",
+     "days_vs_peak": 51
     }
    ],
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 1.15,
-     "lift_12m": 0.48
+     "op": "\u2264",
+     "cutoff": 6.85,
+     "lift_12m": 1.41
     },
     {
      "pctile": 60,
-     "cutoff": -1.18,
-     "lift_12m": 0.42
+     "op": "\u2264",
+     "cutoff": 4.48,
+     "lift_12m": 1.56
     },
     {
      "pctile": 70,
-     "cutoff": -3.45,
-     "lift_12m": 0.39
+     "op": "\u2264",
+     "cutoff": 1.53,
+     "lift_12m": 1.87
     },
     {
      "pctile": 80,
-     "cutoff": -5.73,
-     "lift_12m": 0.28
+     "op": "\u2264",
+     "cutoff": -3.16,
+     "lift_12m": 2.32
     },
     {
      "pctile": 90,
-     "cutoff": -10.02,
-     "lift_12m": 0.05
+     "op": "\u2264",
+     "cutoff": -11.41,
+     "lift_12m": 3.06
     },
     {
      "pctile": 95,
-     "cutoff": -13.37,
-     "lift_12m": 0.0
+     "op": "\u2264",
+     "cutoff": -24.64,
+     "lift_12m": 3.3
     }
    ]
   },
   {
    "key": "base_spy_below_200d",
-   "start": "1997-10-07",
-   "years": 30.2,
+   "start": "1993-11-11",
+   "years": 33.0,
    "amber": 0,
    "red": -5,
    "direction": "low_bad",
    "states": {
     "green": {
-     "pct_days": 57.6,
-     "p_loss20_12m": 11.5,
-     "p_loss10_6m": 30.6,
-     "median_ret_12m": 8.7
+     "pct_days": 77.4,
+     "p_loss20_12m": 8.2,
+     "p_loss10_6m": 16.1,
+     "median_ret_12m": 14.8
     },
     "amber": {
-     "pct_days": 18.4,
-     "p_loss20_12m": 18.4,
-     "p_loss10_6m": 33.8,
-     "median_ret_12m": 10.4
+     "pct_days": 10.9,
+     "p_loss20_12m": 29.3,
+     "p_loss10_6m": 40.2,
+     "median_ret_12m": 14.7
     },
     "red": {
-     "pct_days": 24.0,
-     "p_loss20_12m": 22.6,
-     "p_loss10_6m": 38.2,
-     "median_ret_12m": 3.2
+     "pct_days": 11.7,
+     "p_loss20_12m": 40.4,
+     "p_loss10_6m": 51.1,
+     "median_ret_12m": 15.0
     }
    },
-   "base_p_loss20_12m": 15.2,
-   "base_p_loss10_6m": 32.9,
-   "red_lift_12m": 1.49,
-   "red_lift_pvalue": 0.098,
+   "base_p_loss20_12m": 14.4,
+   "base_p_loss10_6m": 22.9,
+   "red_lift_12m": 2.81,
+   "red_lift_pvalue": 0.005,
    "red_episodes": [
     {
-     "start": "1997-10-07",
-     "end": "1998-06-17",
-     "loss_next_12m": 22.0
+     "start": "1998-08-31",
+     "end": "1998-10-14",
+     "loss_next_12m": -1.0
     },
     {
-     "start": "1999-07-13",
-     "end": "2000-04-18",
-     "loss_next_12m": 31.1
+     "start": "2000-10-11",
+     "end": "2001-11-12",
+     "loss_next_12m": 27.9
     },
     {
-     "start": "2000-11-22",
-     "end": "2001-04-03",
-     "loss_next_12m": 6.5
+     "start": "2002-01-29",
+     "end": "2002-02-22",
+     "loss_next_12m": 28.4
     },
     {
-     "start": "2002-07-19",
-     "end": "2002-10-14",
-     "loss_next_12m": 10.5
+     "start": "2002-04-29",
+     "end": "2003-03-14",
+     "loss_next_12m": 26.3
     },
     {
-     "start": "2003-07-11",
-     "end": "2003-07-15",
-     "loss_next_12m": 0.7
+     "start": "2008-01-08",
+     "end": "2009-05-15",
+     "loss_next_12m": 44.8
     },
     {
-     "start": "2005-06-22",
-     "end": "2005-09-29",
-     "loss_next_12m": 9.6
+     "start": "2010-06-29",
+     "end": "2010-08-31",
+     "loss_next_12m": 1.9
     },
     {
-     "start": "2006-03-24",
-     "end": "2006-08-01",
-     "loss_next_12m": 10.1
+     "start": "2011-08-04",
+     "end": "2011-11-28",
+     "loss_next_12m": 8.1
     },
     {
-     "start": "2007-09-14",
-     "end": "2008-02-18",
-     "loss_next_12m": 5.4
+     "start": "2015-08-24",
+     "end": "2015-10-01",
+     "loss_next_12m": 2.4
     },
     {
-     "start": "2010-04-30",
-     "end": "2010-04-30",
-     "loss_next_12m": 18.3
+     "start": "2016-01-08",
+     "end": "2016-02-16",
+     "loss_next_12m": 4.7
     },
     {
-     "start": "2010-07-01",
-     "end": "2011-11-08",
-     "loss_next_12m": 19.6
+     "start": "2018-12-14",
+     "end": "2019-01-14",
+     "loss_next_12m": 9.5
     },
     {
-     "start": "2012-01-30",
-     "end": "2012-04-17",
-     "loss_next_12m": 5.4
+     "start": "2020-03-09",
+     "end": "2020-05-13",
+     "loss_next_12m": 18.2
     },
     {
-     "start": "2013-07-22",
-     "end": "2013-10-18",
-     "loss_next_12m": 6.0
+     "start": "2022-03-07",
+     "end": "2022-12-28",
+     "loss_next_12m": 14.0
     },
     {
-     "start": "2013-12-25",
-     "end": "2014-01-03",
-     "loss_next_12m": 2.3
+     "start": "2025-04-03",
+     "end": "2025-04-23",
+     "loss_next_12m": 7.5
     },
     {
-     "start": "2014-12-12",
-     "end": "2016-11-28",
-     "loss_next_12m": 14.6
-    },
-    {
-     "start": "2017-02-03",
-     "end": "2017-02-14",
-     "loss_next_12m": 0.4
-    },
-    {
-     "start": "2018-01-11",
-     "end": "2018-03-12",
-     "loss_next_12m": 4.9
-    },
-    {
-     "start": "2021-05-03",
-     "end": "2021-05-20",
-     "loss_next_12m": 0.5
-    },
-    {
-     "start": "2023-02-21",
-     "end": "2023-06-22",
-     "loss_next_12m": 5.5
-    },
-    {
-     "start": "2024-01-04",
-     "end": "2024-08-08",
-     "loss_next_12m": 7.2
-    },
-    {
-     "start": "2025-05-08",
-     "end": "2026-11-27",
-     "loss_next_12m": 17.3
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "loss_next_12m": null
     }
    ],
-   "red_episodes_followed_by_20pct": "2 of 20",
+   "red_episodes_followed_by_20pct": "4 of 13",
    "bear_markets": [
     {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": "1998-03-16",
-     "days_vs_peak": -365
+     "peak": "2000-03-24",
+     "trough": "2002-10-09",
+     "depth": 47.5,
+     "first_red": "2000-10-11",
+     "days_vs_peak": 201
     },
     {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2005-06-22",
-     "days_vs_peak": 124
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "depth": 55.2,
+     "first_red": "2008-01-08",
+     "days_vs_peak": 91
     },
     {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2010-04-30",
-     "days_vs_peak": 156
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": "2020-03-09",
+     "days_vs_peak": 19
     },
     {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2013-10-14",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2023-02-21",
-     "days_vs_peak": 113
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": "2022-03-07",
+     "days_vs_peak": 63
     }
    ],
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 1.88,
-     "lift_12m": 1.26
+     "op": "\u2264",
+     "cutoff": 5.7,
+     "lift_12m": 1.53
     },
     {
      "pctile": 60,
-     "cutoff": -0.68,
-     "lift_12m": 1.4
+     "op": "\u2264",
+     "cutoff": 4.09,
+     "lift_12m": 1.7
     },
     {
      "pctile": 70,
-     "cutoff": -3.22,
-     "lift_12m": 1.49
+     "op": "\u2264",
+     "cutoff": 2.09,
+     "lift_12m": 2.02
     },
     {
      "pctile": 80,
-     "cutoff": -6.27,
-     "lift_12m": 1.49
+     "op": "\u2264",
+     "cutoff": -0.81,
+     "lift_12m": 2.58
     },
     {
      "pctile": 90,
-     "cutoff": -10.49,
-     "lift_12m": 1.36
+     "op": "\u2264",
+     "cutoff": -5.92,
+     "lift_12m": 2.67
     },
     {
      "pctile": 95,
-     "cutoff": -14.97,
-     "lift_12m": 0.59
+     "op": "\u2264",
+     "cutoff": -9.84,
+     "lift_12m": 2.07
     }
    ]
   },
   {
    "key": "base_spy_off_high",
-   "start": "1997-01-01",
-   "years": 31.0,
+   "start": "1993-01-29",
+   "years": 33.8,
    "amber": 5,
    "red": 10,
    "direction": "high_bad",
    "states": {
     "green": {
-     "pct_days": 30.2,
-     "p_loss20_12m": 12.3,
-     "p_loss10_6m": 27.5,
-     "median_ret_12m": 6.9
+     "pct_days": 69.7,
+     "p_loss20_12m": 7.3,
+     "p_loss10_6m": 15.3,
+     "median_ret_12m": 14.2
     },
     "amber": {
-     "pct_days": 23.4,
-     "p_loss20_12m": 12.8,
-     "p_loss10_6m": 31.8,
-     "median_ret_12m": 12.8
+     "pct_days": 12.2,
+     "p_loss20_12m": 14.2,
+     "p_loss10_6m": 24.9,
+     "median_ret_12m": 15.7
     },
     "red": {
-     "pct_days": 46.4,
-     "p_loss20_12m": 23.5,
-     "p_loss10_6m": 39.9,
-     "median_ret_12m": 4.2
+     "pct_days": 18.1,
+     "p_loss20_12m": 39.0,
+     "p_loss10_6m": 47.4,
+     "median_ret_12m": 14.8
     }
    },
-   "base_p_loss20_12m": 17.4,
-   "base_p_loss10_6m": 34.2,
-   "red_lift_12m": 1.35,
-   "red_lift_pvalue": 0.039,
+   "base_p_loss20_12m": 14.1,
+   "base_p_loss10_6m": 22.3,
+   "red_lift_12m": 2.77,
+   "red_lift_pvalue": 0.014,
    "red_episodes": [
     {
-     "start": "1997-04-28",
-     "end": "1998-10-05",
-     "loss_next_12m": 24.9
+     "start": "1997-04-11",
+     "end": "1997-04-11",
+     "loss_next_12m": -1.3
     },
     {
-     "start": "1999-04-07",
-     "end": "2001-10-18",
-     "loss_next_12m": 34.0
+     "start": "1997-10-27",
+     "end": "1997-10-27",
+     "loss_next_12m": -3.2
     },
     {
-     "start": "2002-05-09",
-     "end": "2002-12-11",
-     "loss_next_12m": 14.9
+     "start": "1998-08-14",
+     "end": "1998-10-16",
+     "loss_next_12m": 9.5
     },
     {
-     "start": "2003-02-11",
-     "end": "2003-10-09",
-     "loss_next_12m": 5.7
+     "start": "1999-09-29",
+     "end": "1999-10-19",
+     "loss_next_12m": 1.5
     },
     {
-     "start": "2005-03-14",
-     "end": "2005-10-07",
+     "start": "2000-04-14",
+     "end": "2000-05-26",
+     "loss_next_12m": 18.0
+    },
+    {
+     "start": "2000-10-11",
+     "end": "2003-05-27",
+     "loss_next_12m": 27.9
+    },
+    {
+     "start": "2008-01-08",
+     "end": "2009-09-25",
+     "loss_next_12m": 44.8
+    },
+    {
+     "start": "2010-05-20",
+     "end": "2010-09-01",
+     "loss_next_12m": 4.5
+    },
+    {
+     "start": "2011-08-04",
+     "end": "2011-12-19",
+     "loss_next_12m": 8.1
+    },
+    {
+     "start": "2015-08-24",
+     "end": "2015-09-29",
+     "loss_next_12m": 2.4
+    },
+    {
+     "start": "2016-01-13",
+     "end": "2016-02-12",
+     "loss_next_12m": 3.2
+    },
+    {
+     "start": "2018-02-08",
+     "end": "2018-02-08",
+     "loss_next_12m": 7.3
+    },
+    {
+     "start": "2018-12-14",
+     "end": "2019-01-16",
+     "loss_next_12m": 9.5
+    },
+    {
+     "start": "2020-02-27",
+     "end": "2020-06-26",
+     "loss_next_12m": 24.6
+    },
+    {
+     "start": "2022-02-22",
+     "end": "2023-03-30",
+     "loss_next_12m": 16.0
+    },
+    {
+     "start": "2025-03-13",
+     "end": "2025-04-24",
      "loss_next_12m": 9.7
     },
     {
-     "start": "2006-01-23",
-     "end": "2006-08-25",
-     "loss_next_12m": 14.0
-    },
-    {
-     "start": "2007-09-14",
-     "end": "2008-02-21",
-     "loss_next_12m": 5.4
-    },
-    {
-     "start": "2009-03-16",
-     "end": "2009-04-14",
-     "loss_next_12m": 0.8
-    },
-    {
-     "start": "2009-07-28",
-     "end": "2009-07-28",
-     "loss_next_12m": -0.9
-    },
-    {
-     "start": "2009-12-31",
-     "end": "2012-05-03",
-     "loss_next_12m": 26.1
-    },
-    {
-     "start": "2012-07-05",
-     "end": "2012-07-05",
-     "loss_next_12m": -2.7
-    },
-    {
-     "start": "2012-11-14",
-     "end": "2012-11-23",
-     "loss_next_12m": 0.8
-    },
-    {
-     "start": "2013-06-14",
-     "end": "2014-03-19",
-     "loss_next_12m": 12.7
-    },
-    {
-     "start": "2014-11-03",
-     "end": "2017-02-16",
-     "loss_next_12m": 21.2
-    },
-    {
-     "start": "2017-10-26",
-     "end": "2018-05-02",
-     "loss_next_12m": 5.7
-    },
-    {
-     "start": "2019-01-08",
-     "end": "2019-01-14",
-     "loss_next_12m": 1.3
-    },
-    {
-     "start": "2019-08-07",
-     "end": "2019-10-10",
-     "loss_next_12m": 1.4
-    },
-    {
-     "start": "2020-04-22",
-     "end": "2020-05-26",
-     "loss_next_12m": 3.0
-    },
-    {
-     "start": "2020-12-21",
-     "end": "2021-06-01",
-     "loss_next_12m": 6.1
-    },
-    {
-     "start": "2021-08-06",
-     "end": "2021-09-29",
-     "loss_next_12m": 3.7
-    },
-    {
-     "start": "2022-01-03",
-     "end": "2022-01-03",
-     "loss_next_12m": -2.3
-    },
-    {
-     "start": "2023-01-10",
-     "end": "2024-09-10",
-     "loss_next_12m": 11.0
-    },
-    {
-     "start": "2025-05-06",
-     "end": "2026-11-27",
-     "loss_next_12m": 20.1
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "loss_next_12m": null
     }
    ],
-   "red_episodes_followed_by_20pct": "5 of 23",
+   "red_episodes_followed_by_20pct": "3 of 16",
    "bear_markets": [
     {
-     "peak": "1997-02-03",
-     "trough": "1998-05-07",
-     "depth": 33.4,
-     "first_red": "1997-04-28",
-     "days_vs_peak": 84
+     "peak": "2000-03-24",
+     "trough": "2002-10-09",
+     "depth": 47.5,
+     "first_red": "1999-09-29",
+     "days_vs_peak": -177
     },
     {
-     "peak": "1999-03-16",
-     "trough": "2001-01-26",
-     "depth": 42.4,
-     "first_red": "1998-03-16",
-     "days_vs_peak": -365
+     "peak": "2007-10-09",
+     "trough": "2009-03-09",
+     "depth": 55.2,
+     "first_red": "2008-01-08",
+     "days_vs_peak": 91
     },
     {
-     "peak": "2005-02-18",
-     "trough": "2006-06-08",
-     "depth": 23.4,
-     "first_red": "2005-03-14",
-     "days_vs_peak": 24
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": 33.7,
+     "first_red": "2020-02-27",
+     "days_vs_peak": 8
     },
     {
-     "peak": "2009-11-25",
-     "trough": "2011-08-30",
-     "depth": 43.1,
-     "first_red": "2009-03-16",
-     "days_vs_peak": -254
-    },
-    {
-     "peak": "2014-10-14",
-     "trough": "2016-11-15",
-     "depth": 52.7,
-     "first_red": "2013-10-14",
-     "days_vs_peak": -365
-    },
-    {
-     "peak": "2022-10-31",
-     "trough": "2026-11-27",
-     "depth": 45.9,
-     "first_red": "2022-01-03",
-     "days_vs_peak": -301
+     "peak": "2022-01-03",
+     "trough": "2022-10-12",
+     "depth": 24.5,
+     "first_red": "2022-02-22",
+     "days_vs_peak": 50
     }
    ],
    "threshold_grid": [
     {
      "pctile": 50,
-     "cutoff": 9.18,
-     "lift_12m": 1.3
+     "op": "\u2265",
+     "cutoff": 2.08,
+     "lift_12m": 1.5
     },
     {
      "pctile": 60,
-     "cutoff": 11.59,
-     "lift_12m": 1.42
+     "op": "\u2265",
+     "cutoff": 3.27,
+     "lift_12m": 1.73
     },
     {
      "pctile": 70,
-     "cutoff": 14.32,
-     "lift_12m": 1.51
+     "op": "\u2265",
+     "cutoff": 5.08,
+     "lift_12m": 2.09
     },
     {
      "pctile": 80,
-     "cutoff": 17.94,
-     "lift_12m": 1.37
+     "op": "\u2265",
+     "cutoff": 8.87,
+     "lift_12m": 2.64
     },
     {
      "pctile": 90,
-     "cutoff": 25.06,
-     "lift_12m": 0.76
+     "op": "\u2265",
+     "cutoff": 16.58,
+     "lift_12m": 2.46
     },
     {
      "pctile": 95,
-     "cutoff": 29.83,
-     "lift_12m": 0.25
+     "op": "\u2265",
+     "cutoff": 22.55,
+     "lift_12m": 1.82
     }
    ]
   }
