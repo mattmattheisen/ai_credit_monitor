@@ -6,22 +6,22 @@
    {
     "peak": "2000-03-24",
     "trough": "2002-10-09",
-    "depth": 47.51583267389461
+    "depth": 47.51584496029137
    },
    {
     "peak": "2007-10-09",
     "trough": "2009-03-09",
-    "depth": 55.18944108505601
+    "depth": 55.189427287855274
    },
    {
     "peak": "2020-02-19",
     "trough": "2020-03-23",
-    "depth": 33.71725225085363
+    "depth": 33.71726378600284
    },
    {
     "peak": "2022-01-03",
     "trough": "2022-10-12",
-    "depth": 24.496399131789527
+    "depth": 24.496387186503064
    }
   ],
   "untestable": [
@@ -46,7 +46,31 @@
    "cape",
    "margin_debt_yoy_pct",
    "sox_fwd_pe"
-  ]
+  ],
+  "fred_log": [
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CM FAILED RuntimeError(\"FRED BAMLC0A0CM failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLH0A0HYM2 FAILED RuntimeError(\"FRED BAMLH0A0HYM2 failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY error ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\"))",
+   "BAMLC0A0CMEY FAILED RuntimeError(\"FRED BAMLC0A0CMEY failed: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)\")"
+  ],
+  "fred_ranges": {}
  },
  "results": [
   {
@@ -77,7 +101,7 @@
     }
    },
    "base_p_loss20_12m": 14.1,
-   "base_p_loss10_6m": 22.3,
+   "base_p_loss10_6m": 22.4,
    "red_lift_12m": 1.6,
    "red_lift_pvalue": 0.111,
    "red_episodes": [
@@ -927,7 +951,7 @@
     }
    },
    "base_p_loss20_12m": 14.1,
-   "base_p_loss10_6m": 22.3,
+   "base_p_loss10_6m": 22.4,
    "red_lift_12m": 2.77,
    "red_lift_pvalue": 0.014,
    "red_episodes": [

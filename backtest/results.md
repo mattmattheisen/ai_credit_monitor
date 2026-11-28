@@ -21,13 +21,13 @@ Lift = P(event | Stress) / P(event on any day). p-value from 1,000 circular shif
 
 | Indicator | Calm | Watch | Stress | Any day |
 |---|---|---|---|---|
-| orcl_vs_msft_dd | 18.7 | 18.4 | 36.6 | 22.3 |
+| orcl_vs_msft_dd | 18.7 | 18.4 | 36.6 | 22.4 |
 | bizd_dd | 24.3 | 13.7 | 1.5 | 20.1 |
 | owl_dd | 20.7 | 30.0 | 0.0 | 21.5 |
 | spy_vs_rsp_gap | 22.6 | 5.6 | None | 21.5 |
 | qqq_vs_200d | 18.3 | 34.1 | 62.2 | 26.2 |
 | base_spy_below_200d | 16.1 | 40.2 | 51.1 | 22.9 |
-| base_spy_off_high | 15.3 | 24.9 | 47.4 | 22.3 |
+| base_spy_off_high | 15.3 | 24.9 | 47.4 | 22.4 |
 
 ## First Stress reading vs. each bear market peak (negative days = before the peak; -365d means already at Stress a year before)
 
