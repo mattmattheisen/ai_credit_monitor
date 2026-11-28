@@ -32,6 +32,8 @@ CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 html, body, [class*="st-"], .stMarkdown, .stDataFrame, button, input, textarea {{ font-family: {FONT} !important; }}
+[data-testid="stIconMaterial"], .material-symbols-rounded, [class*="material-symbols"] {{
+    font-family: 'Material Symbols Rounded' !important; }}
 #MainMenu, footer, [data-testid="stDecoration"], [data-testid="stStatusWidget"] {{ display: none !important; }}
 header[data-testid="stHeader"] {{ display: none !important; }}
 .block-container {{ padding-top: 0.6rem !important; padding-bottom: 1rem !important; max-width: 100% !important; }}
